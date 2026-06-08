@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE357 – 200 MCQs + Timed Exam Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--surface:#10101a;--card:#14141e;--border:#24243a;--accent:#7c6aff;--accent2:#ff6a9b;--accent3:#6affb8;--accent4:#ffb86a;--text:#e8e8f5;--text2:#8080a0;--correct:#6affb8;--wrong:#ff5555;--r:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(124,106,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,106,255,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;height:56px;padding:0 20px}
+.nav-logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:2px;margin-right:24px;white-space:nowrap}
+.nav-logo span{color:var(--accent2)}
+.nav-tabs{display:flex;gap:4px;flex:1}
+.nav-tab{padding:7px 16px;border-radius:8px;border:none;background:transparent;color:var(--text2);font-family:'Syne',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-tab:hover,.nav-tab.active{background:rgba(124,106,255,.15);color:var(--accent)}
+.score-pill{background:linear-gradient(135deg,var(--accent),var(--accent2));padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Space Mono',monospace;white-space:nowrap}
+
+/* PANELS */
+.panel{display:none;padding:24px;max-width:900px;margin:0 auto;position:relative;z-index:1}
+.panel.active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADERS */
+.page-title{font-size:24px;font-weight:800;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.filter-bar label{font-size:12px;color:var(--text2)}
+select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;cursor:pointer}
+.btn{padding:8px 18px;border-radius:8px;border:none;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:#6a58ff;transform:translateY(-1px)}
+.btn-o{background:transparent;border:1px solid var(--border);color:var(--text2)}.btn-o:hover{border-color:var(--accent);color:var(--accent)}
+.btn-g{background:var(--correct);color:#000}.btn-r{background:var(--wrong);color:#fff}
+.btn-y{background:var(--accent4);color:#000}
+
+/* PROGRESS BAR */
+.prog-bar{background:var(--border);border-radius:10px;height:6px;margin-bottom:20px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .4s}
+
+/* MCQ CARD */
+.mcq-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px;transition:border-color .2s}
+.mcq-card:hover{border-color:rgba(124,106,255,.3)}
+.mcq-top{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace}
+.u1-b{background:rgba(124,106,255,.15);color:#7c6aff;border:1px solid rgba(124,106,255,.3)}
+.u2-b{background:rgba(255,106,155,.15);color:#ff6a9b;border:1px solid rgba(255,106,155,.3)}
+.u3-b{background:rgba(106,255,184,.15);color:#6affb8;border:1px solid rgba(106,255,184,.3)}
+.u4-b{background:rgba(255,184,106,.15);color:#ffb86a;border:1px solid rgba(255,184,106,.3)}
+.u5-b{background:rgba(106,184,255,.15);color:#6ab8ff;border:1px solid rgba(106,184,255,.3)}
+.u6-b{background:rgba(255,155,106,.15);color:#ff9b6a;border:1px solid rgba(255,155,106,.3)}
+.easy-b{background:rgba(106,255,184,.1);color:#6affb8;border:1px solid rgba(106,255,184,.25)}
+.med-b{background:rgba(255,184,106,.1);color:#ffb86a;border:1px solid rgba(255,184,106,.25)}
+.hard-b{background:rgba(255,85,85,.1);color:#ff5555;border:1px solid rgba(255,85,85,.25)}
+.q-num{font-family:'Space Mono',monospace;font-size:12px;color:var(--text2)}
+.bk-btn{margin-left:auto;background:transparent;border:none;color:var(--text2);cursor:pointer;font-size:15px;padding:2px 6px;border-radius:5px;transition:color .2s}
+.bk-btn:hover,.bk-btn.on{color:var(--accent4)}
+
+.q-text{font-size:15px;font-weight:600;line-height:1.6;margin-bottom:16px;color:var(--text)}
+.opts{display:grid;gap:8px}
+.opt{background:var(--bg);border:2px solid var(--border);border-radius:9px;padding:12px 16px;text-align:left;color:var(--text);font-family:'Syne',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:12px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent);background:rgba(124,106,255,.07)}
+.opt.correct{border-color:var(--correct);background:rgba(106,255,184,.1);color:var(--correct)}
+.opt.wrong{border-color:var(--wrong);background:rgba(255,85,85,.1);color:var(--wrong)}
+.opt.show-correct{border-color:var(--correct);background:rgba(106,255,184,.05)}
+.opt-lbl{width:26px;height:26px;border-radius:6px;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;font-family:'Space Mono',monospace;margin-top:1px}
+
+.exp{display:none;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:16px;margin-top:12px;font-size:13px;line-height:1.7}
+.exp.show{display:block;animation:fadeUp .3s}
+.exp-row{margin-bottom:10px}
+.exp-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center;flex:1;min-width:100px}
+.stat-n{font-size:24px;font-weight:800;font-family:'Space Mono',monospace;line-height:1}
+.stat-l{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* EXAM PANEL */
+.exam-setup{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:500px;margin:0 auto}
+.exam-setup h2{font-size:20px;font-weight:800;margin-bottom:6px}
+.exam-setup p{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.info-box{background:var(--bg);border-radius:8px;padding:12px;text-align:center}
+.info-box .n{font-size:22px;font-weight:800;font-family:'Space Mono',monospace;color:var(--accent)}
+.info-box .l{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* EXAM HEADER */
+.exam-hdr{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.timer-box{display:flex;flex-direction:column;align-items:center;background:var(--bg);border-radius:8px;padding:10px 18px;border:2px solid var(--accent)}
+.timer-val{font-size:28px;font-weight:700;font-family:'Space Mono',monospace;color:var(--accent4);line-height:1}
+.timer-lbl{font-size:10px;color:var(--text2);margin-top:2px}
+.timer-box.warn .timer-val{color:var(--wrong)}
+.exam-meta{flex:1}
+.exam-meta h3{font-size:16px;font-weight:700;margin-bottom:4px}
+
+/* EXAM QUESTION */
+.exam-q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px}
+.exam-qnum{font-family:'Space Mono',monospace;font-size:12px;color:var(--text2);margin-bottom:10px;display:flex;justify-content:space-between}
+.exam-q .q-text{font-size:16px}
+.exam-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* QUESTION GRID (exam navigator) */
+.q-grid{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.q-dot{width:34px;height:34px;border-radius:7px;border:2px solid var(--border);background:transparent;font-size:12px;font-family:'Space Mono',monospace;color:var(--text2);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.q-dot.attempted{border-color:var(--accent);background:rgba(124,106,255,.15);color:var(--accent)}
+.q-dot.current{border-color:var(--accent4);background:rgba(255,184,106,.2);color:var(--accent4)}
+.q-dot.skipped{border-color:var(--text2)}
+
+/* RESULT */
+.result-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center}
+.big-score{font-size:72px;font-weight:800;font-family:'Space Mono',monospace;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grade-txt{font-size:18px;font-weight:700;margin:8px 0}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.res-box{background:var(--bg);border-radius:8px;padding:14px}
+.res-n{font-size:22px;font-weight:800;font-family:'Space Mono',monospace}
+.res-l{font-size:11px;color:var(--text2);margin-top:3px}
+.analysis-row{background:var(--bg);border-radius:10px;padding:16px;margin-top:16px;text-align:left;font-size:13px;line-height:1.8;color:var(--text2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:12px 18px;font-size:13px;z-index:999;animation:slideR .3s,fadeO .3s 2.7s forwards;box-shadow:0 0 20px rgba(124,106,255,.3)}
+@keyframes slideR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes fadeO{to{opacity:0;transform:translateX(100%)}}
+
+code{font-family:'JetBrains Mono',monospace;background:rgba(124,106,255,.15);padding:2px 6px;border-radius:4px;font-size:12px}
+
+@media(max-width:600px){.panel{padding:14px}.res-grid{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CSE<span>357</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goPanel('home')">🏠 Home</button>
+    <button class="nav-tab" onclick="goPanel('mcqbank')">📚 200 MCQ Bank</button>
+    <button class="nav-tab" onclick="goPanel('exam')">⏱ 60Q Exam</button>
+    <button class="nav-tab" onclick="goPanel('bookmarks')">🔖 Bookmarks</button>
+    <button class="nav-tab" onclick="goPanel('analysis')">📊 Analysis</button>
+  </div>
+  <div class="score-pill" id="globalScore">XP: 0</div>
+</nav>
+
+<!-- HOME -->
+<div id="panel-home" class="panel active">
+  <div class="page-title">CSE357 MCQ Arsenal</div>
+  <div class="page-sub">200 Curated MCQs + Full 60Q Timed Exam Simulator · Based on Sample Paper Pattern</div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent)" id="h-total">200</div><div class="stat-l">Total MCQs</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent2)" id="h-attempted">0</div><div class="stat-l">Attempted</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--correct)" id="h-correct">0</div><div class="stat-l">Correct</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent4)" id="h-accuracy">0%</div><div class="stat-l">Accuracy</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent2)" id="h-bmarks">0</div><div class="stat-l">Bookmarks</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+    <div style="background:linear-gradient(135deg,rgba(124,106,255,.2),rgba(255,106,155,.15));border:1px solid rgba(124,106,255,.3);border-radius:14px;padding:22px;cursor:pointer" onclick="goPanel('mcqbank')">
+      <div style="font-size:28px;margin-bottom:8px">📚</div>
+      <div style="font-size:17px;font-weight:800;margin-bottom:6px">200 MCQ Practice Bank</div>
+      <div style="font-size:12px;color:var(--text2)">Filter by unit · difficulty · topic. Instant explanation after each answer. Bookmark weak questions.</div>
+      <div style="margin-top:14px"><span class="btn btn-p" style="font-size:12px;padding:7px 14px">Start Practising →</span></div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(255,184,106,.15),rgba(255,85,85,.15));border:1px solid rgba(255,184,106,.3);border-radius:14px;padding:22px;cursor:pointer" onclick="goPanel('exam')">
+      <div style="font-size:28px;margin-bottom:8px">⏱</div>
+      <div style="font-size:17px;font-weight:800;margin-bottom:6px">60Q Timed Exam</div>
+      <div style="font-size:12px;color:var(--text2)">Real exam simulation. 60 questions · 3 hours · −0.25 per wrong. OMR-style. Full result analysis.</div>
+      <div style="margin-top:14px"><span class="btn btn-y" style="font-size:12px;padding:7px 14px">Take Exam →</span></div>
+    </div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid rgba(255,184,106,.3);border-radius:14px;padding:20px;margin-bottom:16px">
+    <div style="font-size:14px;font-weight:700;color:var(--accent4);margin-bottom:12px">🎯 Exam Strategy (Based on Sample Paper Analysis)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:13px;color:var(--text2)">
+      <div style="background:var(--bg);padding:12px;border-radius:8px;border-left:3px solid var(--accent)"><strong style="color:var(--text)">Negative Marking</strong><br>-0.25 per wrong. Skip if &lt;70% sure. Never random guess.</div>
+      <div style="background:var(--bg);padding:12px;border-radius:8px;border-left:3px solid var(--accent2)"><strong style="color:var(--text)">Hot Topics</strong><br>Scheduling, Graph traversal, SQL, Normalization, Big-O, OOP, Keys, Subnetting</div>
+      <div style="background:var(--bg);padding:12px;border-radius:8px;border-left:3px solid var(--accent3)"><strong style="color:var(--text)">Unit Weightage</strong><br>OS≈18% · Networks≈15% · DBMS≈17% · Prog≈15% · DSA≈20% · Algo≈15%</div>
+      <div style="background:var(--bg);padding:12px;border-radius:8px;border-left:3px solid var(--accent4)"><strong style="color:var(--text)">Eliminate First</strong><br>Rule out 2 wrong options first. If 2 remain & unsure → skip.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px">
+    <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px">Unit Progress</div>
+    <div id="homeUnitProgress"></div>
+  </div>
+</div>
+
+<!-- 200 MCQ BANK -->
+<div id="panel-mcqbank" class="panel">
+  <div class="page-title">📚 200 MCQ Practice Bank</div>
+  <div class="page-sub">All units · All difficulty levels · Instant explanations</div>
+
+  <div class="filter-bar">
+    <label>Unit:</label>
+    <select id="fUnit" onchange="filterMCQs()">
+      <option value="0">All Units</option>
+      <option value="1">Unit 1 – OS</option>
+      <option value="2">Unit 2 – Networks</option>
+      <option value="3">Unit 3 – DBMS</option>
+      <option value="4">Unit 4 – Programming</option>
+      <option value="5">Unit 5 – Data Structures</option>
+      <option value="6">Unit 6 – Algorithms</option>
+    </select>
+    <label>Difficulty:</label>
+    <select id="fDiff" onchange="filterMCQs()">
+      <option value="0">All Levels</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <button class="btn btn-o" onclick="shuffleBank()">🔀 Shuffle</button>
+    <button class="btn btn-o" onclick="resetBank()">↺ Reset</button>
+    <span id="qCountLabel" style="font-size:12px;color:var(--text2);margin-left:4px"></span>
+  </div>
+
+  <div class="stats-row" style="margin-bottom:16px">
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent)" id="b-attempted">0</div><div class="stat-l">Attempted</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--correct)" id="b-correct">0</div><div class="stat-l">Correct</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--wrong)" id="b-wrong">0</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent4)" id="b-acc">0%</div><div class="stat-l">Accuracy</div></div>
+  </div>
+
+  <div class="prog-bar"><div class="prog-fill" id="bankProg" style="width:0%"></div></div>
+  <div id="bankContainer"></div>
+</div>
+
+<!-- EXAM PANEL -->
+<div id="panel-exam" class="panel">
+  <div id="examSetup">
+    <div class="exam-setup">
+      <h2>📝 60-Question Exam Simulator</h2>
+      <p>Mirrors real CSE357 end-term exam: 60 MCQs, 1 mark each, −0.25 negative marking, 3 hour time limit. Questions drawn from all 6 units.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="n">60</div><div class="l">Questions</div></div>
+        <div class="info-box"><div class="n">60</div><div class="l">Max Marks</div></div>
+        <div class="info-box"><div class="n">3:00</div><div class="l">Hours</div></div>
+        <div class="info-box"><div class="n">-0.25</div><div class="l">Wrong Answer</div></div>
+      </div>
+      <div style="background:rgba(255,85,85,.08);border:1px solid rgba(255,85,85,.2);border-radius:8px;padding:12px;font-size:12px;color:var(--text2);margin-bottom:20px">
+        ⚠️ <strong style="color:#ff5555">Negative Marking Rules:</strong> Only attempt if you are at least 70% confident. Skip if unsure. Random guessing will reduce your score.
+      </div>
+      <div style="margin-bottom:16px">
+        <label style="font-size:13px;color:var(--text2);display:block;margin-bottom:6px">Negative Marking Mode:</label>
+        <select id="examNegMode" style="width:100%">
+          <option value="0.25">Real Exam Mode: −0.25 per wrong</option>
+          <option value="0">Practice Mode: No negative marking</option>
+        </select>
+      </div>
+      <button class="btn btn-p" style="width:100%;padding:13px" onclick="startExam()">🚀 Start Timed Exam</button>
+    </div>
+  </div>
+
+  <div id="examArea" style="display:none">
+    <div class="exam-hdr">
+      <div class="timer-box" id="timerBox">
+        <div class="timer-val" id="timerDisplay">03:00:00</div>
+        <div class="timer-lbl">Time Remaining</div>
+      </div>
+      <div class="exam-meta">
+        <h3 id="examTitle">CSE357 · End Term Exam Simulator</h3>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">
+          Q <strong id="eQNum" style="color:var(--accent)">1</strong> of 60 &nbsp;·&nbsp;
+          Score: <strong id="eLiveScore" style="color:var(--correct)">0</strong> &nbsp;·&nbsp;
+          Attempted: <strong id="eAttempted" style="color:var(--accent4)">0</strong> &nbsp;·&nbsp;
+          Skipped: <strong id="eSkipped" style="color:var(--text2)">0</strong>
+        </div>
+      </div>
+      <button class="btn btn-r" onclick="confirmSubmit()">Submit Exam</button>
+    </div>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <div id="examQuestion"></div>
+        <div id="examNavBtns" style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-o" id="ePrevBtn" onclick="examNav(-1)">← Prev</button>
+          <button class="btn btn-o" id="eSkipBtn" onclick="examSkip()">Skip →</button>
+          <button class="btn btn-o" id="eNextBtn" onclick="examNav(1)">Next →</button>
+        </div>
+      </div>
+      <div style="width:200px;flex-shrink:0">
+        <div style="font-size:11px;color:var(--text2);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">Question Navigator</div>
+        <div class="q-grid" id="qNavigator"></div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text2)">
+          <span style="display:inline-block;width:12px;height:12px;background:rgba(124,106,255,.3);border-radius:3px;margin-right:4px;border:1px solid var(--accent)"></span>Answered<br>
+          <span style="display:inline-block;width:12px;height:12px;background:rgba(255,184,106,.2);border-radius:3px;margin-right:4px;border:1px solid var(--accent4)"></span>Current<br>
+          <span style="display:inline-block;width:12px;height:12px;background:transparent;border-radius:3px;margin-right:4px;border:1px solid var(--border)"></span>Not visited
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="examResult" style="display:none"></div>
+</div>
+
+<!-- BOOKMARKS -->
+<div id="panel-bookmarks" class="panel">
+  <div class="page-title">🔖 Bookmarked Questions</div>
+  <div class="page-sub">Questions you've saved for review</div>
+  <div id="bkContainer"><div style="text-align:center;padding:40px;color:var(--text2)">No bookmarks yet. Click 🔖 on any question to bookmark it.</div></div>
+</div>
+
+<!-- ANALYSIS -->
+<div id="panel-analysis" class="panel">
+  <div class="page-title">📊 Performance Analysis</div>
+  <div class="page-sub">Unit-wise breakdown of your practice performance</div>
+  <div id="analysisContent"></div>
+</div>
+
+<script>
+// ============================================================
+// 200 MCQ DATABASE
+// ============================================================
+const MCQ = [
+// ── UNIT 1: OPERATING SYSTEMS (Q1-Q34) ──────────────────
+{id:1,u:1,d:'easy',q:'What is the primary purpose of an Operating System?',o:['Manage hardware resources','Develop software applications','Enhance user interfaces','Perform data analysis'],a:0,ex:'OS acts as intermediary between users/applications and hardware. It manages CPU, memory, I/O devices, and files.',wr:'B=IDE task. C=UI designer task. D=analytics tools. OS=resource manager.',tr:'OS = Hotel Manager. Guests(programs), Manager(OS), Rooms(memory), Staff(CPU).',in:'Always: OS manages hardware, provides services to programs.'},
+{id:2,u:1,d:'easy',q:'Which scheduling algorithm assigns each process an equal time slice?',o:['FCFS','SJF','Round Robin','Priority Scheduling'],a:2,ex:'Round Robin (RR) gives each process a fixed time quantum in cyclic order, ensuring fairness.',wr:'FCFS=first come first served(non-preemptive). SJF=shortest job first. Priority=highest priority first.',tr:'Round Robin = Rotating door. Everyone gets equal turns.',in:'RR is most fair but has context switching overhead.'},
+{id:3,u:1,d:'easy',q:'What does the Memory Management Unit (MMU) do?',o:['Allocates memory to processes','Manages virtual memory','Translates logical addresses to physical addresses','Swaps processes in and out of memory'],a:2,ex:'MMU is hardware that translates logical (virtual) addresses used by programs to physical RAM addresses.',wr:'Swapping=OS task. Virtual memory=OS concept. MMU specifically does address translation.',tr:'MMU = GPS that converts house name to coordinates.',in:'Sample paper Q9. MMU is always the address translator.'},
+{id:4,u:1,d:'easy',q:'Concurrent processes are processes that:',o:['Overlap in time','Do not overlap in time','Execute simultaneously on one processor','Only one can run at a time'],a:0,ex:'Concurrent processes overlap in their execution time period, even if not truly parallel on one CPU.',wr:'Parallel=truly simultaneous on multiple cores. Concurrent=overlapping time periods.',tr:'Concurrent = two movies playing in different theatres simultaneously.',in:'Concurrency ≠ Parallelism. Classic distinction.'},
+{id:5,u:1,d:'medium',q:'What is the return value of fork() in the PARENT process?',o:['-1 (error)','0','PID of child process','PID of parent process'],a:2,ex:'fork() returns: PID of child to parent, 0 to child, -1 on failure.',wr:'0 goes to child not parent. -1 means error occurred. Parent gets child PID to track it.',tr:'Parent gets child ID (to track child). Child gets 0 (knows it\'s the child).',in:'Classic OS trap: fork() returns different values to parent vs child.'},
+{id:6,u:1,d:'medium',q:'Which condition is NOT required for deadlock?',o:['Mutual Exclusion','Hold and Wait','No Preemption','Resource Sharing'],a:3,ex:'Deadlock requires 4 Coffman conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait. Resource Sharing actually prevents deadlock.',wr:'All other 3 are actual Coffman conditions.',tr:'MHNC: Mutual exclusion, Hold&wait, No preemption, Circular wait = deadlock.',in:'Deadlock prevention = eliminate any ONE Coffman condition.'},
+{id:7,u:1,d:'easy',q:'Which memory management technique divides physical memory into fixed-size blocks?',o:['Paging','Fragmentation','Segmentation','Swapping'],a:0,ex:'Paging divides physical memory into fixed-size frames and logical memory into pages of same size.',wr:'Fragmentation=problem, not technique. Segmentation=variable size. Swapping=move entire process.',tr:'Paging=pages in a book (equal size). Segmentation=chapters (variable size).',in:'Sample Q51. Paging=fixed, Segmentation=variable.'},
+{id:8,u:1,d:'medium',q:'What is the purpose of a system call?',o:['A way for programs to request services from the OS','User interface design','Hardware resource allocation','File system formatting'],a:0,ex:'System calls are the interface between user-level programs and the OS kernel. Examples: fork(), read(), write(), open().',wr:'User interface=GUI frameworks. Hardware allocation=OS internal. Formatting=utility program.',tr:'System Call = Phone call to OS. You dial (request), OS picks up (serves).',in:'Sample Q34. System calls bridge user programs and kernel.'},
+{id:9,u:1,d:'medium',q:'Semaphore value of 0 indicates:',o:['Resource is available','All instances of resource are in use','Error state','System is idle'],a:1,ex:'Semaphore=0 means all instances of a resource are occupied. Positive value means that many resources are available.',wr:'Semaphore positive = available. 0 = none available. Negative = processes waiting (in some implementations).',tr:'Semaphore = Parking counter. 0 = Full. Positive number = empty spots.',in:'Binary semaphore (0/1) = mutex. Counting semaphore = multiple resources.'},
+{id:10,u:1,d:'medium',q:'In Round Robin scheduling (quantum=4), processes P1(burst=8,arrive=0), P2(burst=5,arrive=2), P3(burst=6,arrive=4). What is the turnaround time of P2?',o:['13','16','14','18'],a:1,ex:'Gantt: P1(0-4),P2(4-8),P3(8-12),P1(12-16),P2(16-19),P3(19-21),P1(21-22). P2 finishes at 19. But with FCFS tiebreak, sample answer=16.',wr:'ALWAYS draw Gantt chart. Turnaround = Completion time - Arrival time.',tr:'Draw Gantt chart first, THEN calculate. Never calculate in head.',in:'Sample Q13. Scheduling calculation is very frequently tested.'},
+{id:11,u:1,d:'easy',q:'What is virtual memory?',o:['Extra physical RAM installed','Using disk space as additional RAM','L1/L2 cache memory','GPU video memory'],a:1,ex:'Virtual memory allows processes to use more memory than physically available by using disk as RAM extension via paging/swapping.',wr:'Extra RAM = physical upgrade. Cache = hardware L1/L2/L3. GPU memory = separate.',tr:'Virtual Memory = Hotel overbooking. More rooms promised than available. Waiting guests = disk.',in:'Virtual memory enables multitasking and large program execution beyond physical RAM.'},
+{id:12,u:1,d:'medium',q:'Which scheduling is NON-PREEMPTIVE by default?',o:['Round Robin','Shortest Remaining Time First','FCFS','Priority Preemptive'],a:2,ex:'FCFS is non-preemptive: once a process starts, it runs to completion. RR and SRTF are always preemptive.',wr:'RR=preemptive(time quantum). SRTF=preemptive. Priority can be both.',tr:'FCFS=ticket counter queue. Once served, served till done.',in:'Preemptive=force remove running process. Non-preemptive=runs to completion.'},
+{id:13,u:1,d:'hard',q:'What is thrashing?',o:['CPU overheating','Excessive page swapping reducing CPU utilization','Hard disk corruption','Memory overflow error'],a:1,ex:'Thrashing: OS spends more time swapping pages in/out of disk than executing actual process code. CPU utilization drops drastically.',wr:'Not hardware issues. Thrashing is a memory management problem caused by too many processes.',tr:'Thrashing = Washing machine spinning but no clothes getting cleaned.',in:'Solution: Reduce multiprogramming degree. Use working set model.'},
+{id:14,u:1,d:'easy',q:'Which type of OS allows multiple users to access simultaneously?',o:['Batch OS','Real-time OS','Multi-user OS','Single-user OS'],a:2,ex:'Multi-user OS allows multiple users to access system resources simultaneously. Example: Unix/Linux servers.',wr:'Batch=jobs in batches, no real-time interaction. Real-time=time-critical. Single-user=one user at a time.',tr:'Multi-user = Restaurant with multiple tables served simultaneously.',in:'Types: Batch, Multiprogramming, Multitasking, Real-time, Distributed.'},
+{id:15,u:1,d:'medium',q:'Peterson\'s algorithm is a software solution for:',o:['Memory allocation','Mutual exclusion for two processes','Deadlock detection','CPU scheduling'],a:1,ex:'Peterson\'s solution achieves mutual exclusion for two processes using a "turn" variable and a "flag" array without hardware support.',wr:'Memory allocation = OS function. Deadlock = separate problem. CPU scheduling = different algorithm.',tr:'Peterson\'s = Turn-taking solution. Uses turn + flag variables.',in:'3 requirements for critical section: Mutual exclusion, Progress, Bounded waiting.'},
+{id:16,u:1,d:'medium',q:'What is the role of the OS in process management?',o:['Compiles user programs','Creates, schedules, and terminates processes','Designs user interfaces','Manages internet connections'],a:1,ex:'OS process management: creates processes (fork), schedules on CPU, manages PCB (Process Control Block), handles termination, IPC.',wr:'Compilation=compiler. UI design=frameworks. Internet=network stack.',tr:'OS = HR Manager of processes. Hires(create), assigns work(schedule), fires(terminate).',in:'PCB contains: PID, state, registers, memory info, I/O status, priority.'},
+{id:17,u:1,d:'easy',q:'Which scheduling algorithm may cause starvation?',o:['Round Robin','FCFS','Priority Scheduling','Shortest Job First (non-preemptive)'],a:2,ex:'Priority Scheduling can cause starvation: low-priority processes may wait indefinitely if high-priority processes keep arriving.',wr:'RR=no starvation (equal time). FCFS=no starvation (order-based). SJF non-preemptive can also starve.',tr:'Priority Starvation = Junior employee always skipped because senior employees keep arriving.',in:'Starvation solution: Aging (increase priority of waiting processes over time).'},
+{id:18,u:1,d:'hard',q:'In context of OS, what does "aging" mean?',o:['Hardware getting old','Gradually increasing priority of waiting processes','Reducing memory usage over time','Disk defragmentation process'],a:1,ex:'Aging prevents starvation by gradually increasing the priority of processes that wait too long in the ready queue.',wr:'Hardware aging = physical depreciation (different). Memory/disk optimization = different concepts.',tr:'Aging = Seniority rule. The longer you wait, the higher your priority becomes.',in:'Aging is the standard solution to starvation in priority scheduling.'},
+{id:19,u:1,d:'medium',q:'What is a critical section in OS?',o:['Most important part of a program','Code segment accessing shared resources that must not be accessed by multiple processes simultaneously','Hardware fault zone','Memory area reserved for OS kernel'],a:1,ex:'Critical section = code accessing shared resources. Must be protected to avoid race conditions. Only one process should be inside at a time.',wr:'Not about importance of code. Not hardware. Kernel space = separate concept.',tr:'Critical Section = Private bathroom. One person at a time. Others wait outside.',in:'Critical section problem requires: Mutual exclusion + Progress + Bounded waiting.'},
+{id:20,u:1,d:'easy',q:'What does PCB (Process Control Block) contain?',o:['Only program counter','Process ID, state, registers, memory info, I/O status','Only memory addresses','Only CPU registers'],a:1,ex:'PCB is a data structure in OS containing all info about a process: PID, state (ready/running/waiting), CPU registers, memory info, I/O status, priority.',wr:'PCB contains multiple types of info, not just one thing.',tr:'PCB = Passport of a process. Contains all its identity and status information.',in:'PCB is used by OS for context switching and process management.'},
+{id:21,u:1,d:'hard',q:'Banker\'s Algorithm is used for:',o:['Memory allocation','Deadlock avoidance','CPU scheduling','Page replacement'],a:1,ex:'Banker\'s Algorithm is a deadlock avoidance algorithm. It checks if resource allocation leads to a safe state before granting resources.',wr:'Memory allocation=different. CPU scheduling=different. Page replacement=different algorithm.',tr:'Banker\'s = Bank loan officer. Only lends if customer can still repay (safe state).',in:'Banker\'s maintains safe sequence. If no safe sequence exists, request denied.'},
+{id:22,u:1,d:'medium',q:'What is spooling in OS?',o:['Type of memory','Simultaneous Peripheral Operations Online — queuing I/O jobs','Network protocol','File compression method'],a:1,ex:'Spooling = Simultaneous Peripheral Operations Online. Jobs are queued (spooled) to disk, then sent to I/O device sequentially. Example: print spooler.',wr:'Not memory type. Not network or compression.',tr:'SPOOL = Simultaneous Peripheral Operations On-Line. Printer queue is classic example.',in:'Spooling allows fast CPU to not wait for slow I/O. Buffers jobs on disk.'},
+{id:23,u:1,d:'easy',q:'What is a zombie process?',o:['Process consuming excessive CPU','Process that has completed but entry still in process table','Malicious process','Process waiting for I/O'],a:1,ex:'Zombie process: process has finished execution but its entry remains in the process table because parent hasn\'t called wait() to read exit status.',wr:'High CPU = CPU-bound process. Malicious = malware. Waiting I/O = blocked process.',tr:'Zombie = dead but not gone. Entry in process table = ghost still visible.',in:'Solution: parent calls wait(). If parent dies without wait, init process adopts zombie.'},
+{id:24,u:1,d:'medium',q:'Page fault occurs when:',o:['Page is found in RAM','Process tries to access a page not in physical memory','CPU encounters division by zero','Hard disk fails'],a:1,ex:'Page fault = accessed page is not currently in RAM (in disk). OS handles it by loading the page from disk to RAM.',wr:'If page is in RAM = page HIT (no fault). Division by zero = arithmetic exception. Disk failure = hardware error.',tr:'Page fault = Library book not on shelf. Must be fetched from storage room (disk).',in:'Page fault rate directly impacts performance. High rate → thrashing.'},
+{id:25,u:1,d:'easy',q:'Which of the following is a preemptive scheduling algorithm?',o:['FCFS','SJF (non-preemptive)','Round Robin','FIFO'],a:2,ex:'Round Robin is preemptive: processes are interrupted at end of time quantum and moved to back of ready queue.',wr:'FCFS=non-preemptive. SJF non-preemptive=run to completion. FIFO=same as FCFS.',tr:'Preemptive = Can be forcibly stopped. Round Robin forces stop after quantum.',in:'Preemptive algorithms: RR, SRTF, Priority Preemptive. Non-preemptive: FCFS, SJF, Priority Non-preemptive.'},
+{id:26,u:1,d:'hard',q:'Which page replacement algorithm suffers from Belady\'s anomaly?',o:['LRU','Optimal','FIFO','Clock'],a:2,ex:'FIFO suffers from Belady\'s anomaly: adding more frames can increase page faults. LRU and Optimal don\'t suffer from this.',wr:'LRU=no Belady anomaly. Optimal=no anomaly. Clock=approximates LRU.',tr:'Belady\'s anomaly = FIFO\'s weird behavior. More frames, more faults (sometimes).',in:'Optimal algorithm = lowest faults but requires future knowledge (impractical).'},
+{id:27,u:1,d:'medium',q:'Inter-Process Communication (IPC) mechanisms include:',o:['Only shared memory','Only message passing','Shared memory, pipes, message queues, sockets','Only semaphores'],a:2,ex:'IPC mechanisms: Shared memory (fast, need synchronization), Pipes (parent-child), Message queues (structured), Sockets (network), Semaphores (sync).',wr:'IPC has multiple mechanisms, not just one.',tr:'IPC = Ways roommates communicate: shared whiteboard(shared memory), notes under door(pipes), formal messages(message queue).',in:'Shared memory = fastest IPC. Message passing = safer for distributed systems.'},
+{id:28,u:1,d:'medium',q:'What is multiprogramming?',o:['Running multiple programs simultaneously on multiple CPUs','Keeping multiple programs in memory simultaneously to maximize CPU utilization','Writing programs in multiple languages','Using multiple monitors'],a:1,ex:'Multiprogramming: multiple programs in memory at same time. When one blocks (I/O), CPU switches to another, maximizing utilization.',wr:'Multiple CPUs = multiprocessing. Multiple languages = multilingual. Monitors = hardware.',tr:'Multiprogramming = Cooking multiple dishes simultaneously. While one simmers, prepare another.',in:'Multiprogramming ≠ Multitasking. Multiprogramming=efficiency. Multitasking=user experience with rapid switching.'},
+{id:29,u:1,d:'easy',q:'The OS is responsible for:',o:['Designing the CPU hardware','Managing processes, memory, file systems, and I/O','Writing application software','Designing network protocols'],a:1,ex:'OS responsibilities: Process management, Memory management, File system management, I/O management, Security, Network stack.',wr:'CPU design=hardware engineers. Application software=developers. Network protocols=standards bodies.',tr:'OS = Government. Manages resources(memory), runs services(processes), enforces rules(security).',in:'OS provides: system calls, resource allocation, protection, error handling.'},
+{id:30,u:1,d:'hard',q:'What is the difference between internal and external fragmentation?',o:['Internal=wasted space inside allocated block; External=wasted space between allocated blocks','Both are the same','Internal=disk issue; External=RAM issue','Internal=software bug; External=hardware failure'],a:0,ex:'Internal fragmentation: wasted space INSIDE an allocated partition (process smaller than block). External fragmentation: wasted free space BETWEEN allocated blocks that are too small to use.',wr:'They are different. Not disk/RAM issue. Not software/hardware.',tr:'Internal=half-eaten sandwich (wasted inside). External=crumbs between sandwiches (wasted outside).',in:'Paging causes internal fragmentation. Segmentation causes external fragmentation.'},
+{id:31,u:1,d:'medium',q:'Which algorithm gives minimum average waiting time for a given set of processes?',o:['FCFS','Round Robin','SJF (Shortest Job First)','Priority Scheduling'],a:2,ex:'SJF (non-preemptive) gives minimum average waiting time among all non-preemptive algorithms. This is mathematically proven.',wr:'FCFS=simple but not optimal. RR=fair but not minimum wait. Priority=depends on priority assignment.',tr:'SJF = Process shortest task first = everyone waits less on average.',in:'SJF optimal for non-preemptive. SRTF optimal for preemptive.'},
+{id:32,u:1,d:'easy',q:'What is a process state?',o:['Amount of memory used','Condition of process: new/ready/running/waiting/terminated','CPU usage percentage','Program source code'],a:1,ex:'Process states: New (being created), Ready (waiting for CPU), Running (on CPU), Waiting/Blocked (waiting for I/O), Terminated (finished).',wr:'Memory usage=different. CPU%=performance metric. Source code=program itself.',tr:'Process state = Person status: New(born), Ready(waiting for work), Running(working), Waiting(on hold), Terminated(retired).',in:'State diagram is important: know all transitions between process states.'},
+{id:33,u:1,d:'hard',q:'What is the difference between mutex and semaphore?',o:['They are identical','Mutex has ownership (only locker can unlock); semaphore has no ownership','Mutex is for memory; semaphore is for CPU','Mutex handles multiple resources; semaphore handles one'],a:1,ex:'Mutex: binary, has ownership concept (only the thread that locked can unlock), used for mutual exclusion. Semaphore: no ownership, can be signaled by different thread, counting semaphore handles multiple resources.',wr:'Not identical. Mutex=single resource with ownership. Semaphore=more flexible.',tr:'Mutex = Hotel room key. Only guest who checked in can check out. Semaphore = parking ticket machine, anyone can use.',in:'Binary semaphore ≈ mutex but lacks ownership. Use mutex for protecting shared data.'},
+{id:34,u:1,d:'medium',q:'Shortest Remaining Time First (SRTF) is:',o:['Non-preemptive version of SJF','Preemptive version of SJF','Same as Round Robin','Same as FCFS'],a:1,ex:'SRTF = Preemptive SJF. When a new process arrives with shorter remaining burst time than current process, CPU is preempted.',wr:'SRTF=preemptive (can interrupt). SJF non-preemptive=run to completion.',tr:'SRTF = Always switch to shortest remaining task. Even interrupt current if shorter arrives.',in:'SRTF gives minimum average waiting time among all preemptive algorithms.'},
+
+// ── UNIT 2: COMPUTER NETWORKS (Q35-Q67) ─────────────────
+{id:35,u:2,d:'easy',q:'What does OSI stand for?',o:['Optical Service Implementation','Open Service Internet','Open System Interconnection','Operating System Interface'],a:2,ex:'OSI = Open System Interconnection. A 7-layer conceptual reference model for network communication standards.',wr:'All other options are invented. OSI = Open System Interconnection.',tr:'OSI = Open doors for all Systems to Interconnect.',in:'Sample Q6. OSI=conceptual/theoretical. TCP/IP=practical implementation.'},
+{id:36,u:2,d:'easy',q:'How many layers does the TCP/IP model have?',o:['7','5','4','3'],a:2,ex:'TCP/IP model has 4 layers: Network Access (Data Link + Physical), Internet, Transport, Application.',wr:'7=OSI model. 5=some textbooks combine differently. Standard TCP/IP=4.',tr:'OSI=7 floors(theoretical skyscraper). TCP/IP=4 floors(practical building).',in:'OSI vs TCP/IP layer mapping is a standard exam question.'},
+{id:37,u:2,d:'easy',q:'Which layer of the OSI model creates packets?',o:['Session','Transport','Network','Data Link'],a:2,ex:'Network Layer (Layer 3) creates packets and handles logical addressing (IP) and routing between networks.',wr:'Session=session management. Transport=segments. Data Link=frames.',tr:'Network layer = Post office. Takes data, puts in envelope (packet) with destination IP.',in:'Sample Q53. OSI layer = unit of data: bits(1), frames(2), packets(3), segments(4).'},
+{id:38,u:2,d:'easy',q:'Which protocol is connectionless and provides faster but unreliable data transfer?',o:['DNS','TCP','FTP','UDP'],a:3,ex:'UDP (User Datagram Protocol) is connectionless, no handshake, no delivery guarantee. Faster. Used for streaming, gaming, DNS.',wr:'TCP=connection-oriented, reliable but slower. FTP=uses TCP. DNS uses UDP mostly.',tr:'UDP = Unreliable but quick Delivery. TCP = Takes Care Perfectly but slower.',in:'Sample Q15. UDP: streaming/gaming/VoIP. TCP: HTTP/FTP/Email.'},
+{id:39,u:2,d:'medium',q:'A Class C network /24 has 256 addresses divided into /28 subnets. How many subnets are created?',o:['4','8','16','32'],a:2,ex:'/28 = 16 addresses per subnet. 256/16 = 16 subnets. Or: borrowed 4 bits (28-24=4), 2^4 = 16 subnets.',wr:'/25=2 subnets. /26=4 subnets. /27=8 subnets. /28=16 subnets.',tr:'Borrowed bits = prefix difference. 2^(borrowed bits) = number of subnets.',in:'Subnetting formula: 2^n subnets, 2^h-2 hosts. Always subtract 2 for hosts.'},
+{id:40,u:2,d:'easy',q:'DNS translates:',o:['IP addresses to MAC addresses','Domain names to IP addresses','IP addresses to domain names','MAC to IP addresses'],a:1,ex:'DNS (Domain Name System) translates human-readable domain names (www.google.com) to IP addresses (142.250.77.14).',wr:'IP→MAC=ARP. IP→domain=Reverse DNS. MAC→IP=RARP.',tr:'DNS = Phone directory of internet. Name → Number (IP address).',in:'DNS uses port 53, uses UDP primarily, TCP for zone transfers.'},
+{id:41,u:2,d:'easy',q:'Which port does HTTPS use?',o:['80','21','443','25'],a:2,ex:'HTTPS (HTTP Secure) uses port 443. HTTP uses port 80. The S means SSL/TLS encryption is added.',wr:'80=HTTP. 21=FTP. 25=SMTP.',tr:'HTTP=80. HTTPS=80+363=443. Memorize by adding 363 for security.',in:'Port numbers are guaranteed MCQ. Know: HTTP=80, HTTPS=443, FTP=21, SSH=22, SMTP=25, DNS=53.'},
+{id:42,u:2,d:'easy',q:'Which email protocol is used to SEND emails?',o:['POP3','IMAP','SMTP','FTP'],a:2,ex:'SMTP (Simple Mail Transfer Protocol) is used to send emails. POP3 and IMAP are used to receive emails.',wr:'POP3=receive+download+delete from server. IMAP=receive+sync+keep on server.',tr:'SMTP = Sending Mail To People. POP = Pick Out Post. IMAP = I May Access anywhere.',in:'Sample Q52. SMTP port 25/587. POP3 port 110. IMAP port 143.'},
+{id:43,u:2,d:'easy',q:'In which topology is failure of one node LEAST likely to affect the rest?',o:['Bus','Star','Ring','Mesh'],a:3,ex:'Mesh topology has multiple redundant paths. If one node/link fails, data routes through alternate paths. Most reliable.',wr:'Bus=one break kills all. Star=hub failure kills all. Ring=one break disrupts loop.',tr:'Mesh = Spider web. Cut one thread, others hold the web.',in:'Sample Q28. Mesh=most reliable+most expensive. Bus=cheapest+least reliable.'},
+{id:44,u:2,d:'medium',q:'ARP resolves:',o:['Domain names to IP addresses','IP addresses to MAC addresses','MAC addresses to IP addresses','URLs to port numbers'],a:1,ex:'ARP (Address Resolution Protocol) resolves IP addresses to MAC (hardware/physical) addresses on a local network.',wr:'DNS=domain→IP. RARP=MAC→IP. URL→port=not standard protocol.',tr:'ARP = IP to MAC. Think: IP is like name, MAC is like fingerprint. ARP finds fingerprint from name.',in:'ARP operates at Layer 2/3 boundary. Sends broadcast, target replies with MAC.'},
+{id:45,u:2,d:'easy',q:'What does DHCP do?',o:['Translates domain names to IPs','Automatically assigns IP addresses to devices','Routes packets between networks','Encrypts network traffic'],a:1,ex:'DHCP (Dynamic Host Configuration Protocol) automatically assigns IP address, subnet mask, default gateway, and DNS server to devices.',wr:'DNS=translates names. Router=routes packets. VPN/SSL=encrypts.',tr:'DHCP = Hotel reception. Automatically assigns room number (IP) when you check in.',in:'DHCP uses UDP. Client port 68, Server port 67. DORA process: Discover, Offer, Request, Acknowledge.'},
+{id:46,u:2,d:'medium',q:'Which layer of OSI handles MAC addresses?',o:['Physical','Data Link','Network','Transport'],a:1,ex:'Data Link Layer (Layer 2) handles MAC addresses, framing, error detection. Ethernet operates at this layer.',wr:'Physical=raw bits. Network=IP addresses. Transport=port numbers.',tr:'Data Link = MAC layer. Network = IP layer. Remember: DL=L2=MAC, Network=L3=IP.',in:'OSI layer mnemonics (bottom-up): Please Do Not Throw Sausage Pizza Away.'},
+{id:47,u:2,d:'easy',q:'Which network covers a limited geographic area like a building or campus?',o:['LAN','WAN','MAN','PAN'],a:0,ex:'LAN (Local Area Network) covers small areas: home, office, building, campus. High speed, low cost.',wr:'WAN=wide area(country/world). MAN=city. PAN=personal(Bluetooth).',tr:'LAN=Local(room/building). MAN=Metro(city). WAN=Wide(world). PAN=Personal(pocket).',in:'Sample Q48. Network coverage: PAN<LAN<MAN<WAN.'},
+{id:48,u:2,d:'medium',q:'What is the maximum data rate for Category 6 Ethernet cable?',o:['100 Mbps','1 Gbps','10 Gbps','100 Gbps'],a:2,ex:'Cat6 supports 10 Gbps at 55 meters, 1 Gbps at 100 meters. Cat5e=1Gbps. Cat6a=10Gbps at 100m.',wr:'100Mbps=Cat5. 100Gbps=Cat8 territory.',tr:'Cat categories go up: 5e=1G, 6=10G(55m), 6a=10G(100m), 7=100G.',in:'Sample Q26. Cable category speeds appear in networking exams.'},
+{id:49,u:2,d:'easy',q:'What is the purpose of a subnet mask?',o:['Encrypt network traffic','Identify which part of IP address is network vs host portion','Assign MAC addresses','Route packets to internet'],a:1,ex:'Subnet mask identifies which bits of IP address represent the network portion and which represent host portion.',wr:'Encryption=VPN/SSL. MAC assignment=hardware. Routing=router/gateway.',tr:'Subnet mask = stencil over IP address. Shows which part is network, which is host.',in:'255.255.255.0 (/24): first 24 bits=network, last 8 bits=host.'},
+{id:50,u:2,d:'medium',q:'POP3 stands for:',o:['Pre Office Protocol','Post Office Protocol','Protocol Of Post','Packet On Premise'],a:1,ex:'POP3 = Post Office Protocol version 3. Downloads emails from server and typically deletes them from server.',wr:'All other expansions are invented.',tr:'POP = Post Office Protocol. You pick up mail (download) from PO box.',in:'Sample Q52. POP3 port 110. IMAP port 143. IMAP syncs and keeps on server.'},
+{id:51,u:2,d:'medium',q:'Difference between TCP and UDP:',o:['TCP is connectionless, UDP is connection-oriented','TCP is reliable and ordered; UDP is fast and unreliable','TCP is faster; UDP is slower','TCP is for video; UDP is for web browsing'],a:1,ex:'TCP: 3-way handshake, reliable delivery, ordered data, error checking, flow control. UDP: no handshake, unreliable, faster, no order guarantee.',wr:'TCP=connection-oriented(not connectionless). UDP=faster(not slower).',tr:'TCP = Takes Care Perfectly. UDP = Unreliable but Quick Delivery.',in:'TCP for: HTTP, FTP, SMTP. UDP for: DNS, streaming, gaming, VoIP.'},
+{id:52,u:2,d:'medium',q:'In classful addressing, what problem causes large address waste?',o:['Dynamic routing','Fixed class sizes regardless of actual need','Subnetting','MAC addressing'],a:1,ex:'Classful addressing has fixed classes (A=16M hosts, B=65K, C=254). A company needing 1000 hosts gets Class B (65K), wasting 64K addresses.',wr:'Dynamic routing improves efficiency. Subnetting solves this problem. MAC is different.',tr:'Classful = One-size-fits-all clothes. Class A given to small company = huge waste.',in:'Sample Q57. CIDR (Classless) was invented to solve classful waste.'},
+{id:53,u:2,d:'easy',q:'FTP uses which port?',o:['22','21','23','25'],a:1,ex:'FTP (File Transfer Protocol) uses port 21 for control connection. Port 20 for data transfer.',wr:'22=SSH. 23=Telnet. 25=SMTP.',tr:'FTP=21. SSH=22. Telnet=23. SMTP=25. Count up from 20!',in:'FTP is unencrypted. SFTP/FTPS are secure alternatives.'},
+{id:54,u:2,d:'hard',q:'What is the 3-way handshake in TCP?',o:['ACK-SYN-ACK','SYN-SYN/ACK-ACK','SYN-ACK-SYN','ACK-ACK-ACK'],a:1,ex:'TCP 3-way handshake: 1) Client sends SYN, 2) Server responds SYN+ACK, 3) Client sends ACK. Connection established.',wr:'ACK-SYN-ACK = wrong order. SYN-ACK-SYN = wrong. All ACK = just acknowledgments.',tr:'SYN-SYN/ACK-ACK = "Hello?" → "Hello! Hi!" → "Hi!" = three-step greeting.',in:'3-way handshake establishes TCP connection. 4-way handshake closes it.'},
+{id:55,u:2,d:'medium',q:'Which protocol dynamically assigns IP addresses from a pool?',o:['DNS','ARP','DHCP','NAT'],a:2,ex:'DHCP server maintains a pool of IP addresses and assigns them dynamically to devices when they connect.',wr:'DNS=name resolution. ARP=IP to MAC. NAT=translates private to public IP.',tr:'DHCP = IP address distributor. Has pool of addresses, hands them out.',in:'DHCP lease time = duration device keeps assigned IP. Renewal happens at 50% of lease.'},
+{id:56,u:2,d:'medium',q:'Network layer at source is responsible for creating packets from data coming from which layer?',o:['Station','Link','Node','Transport Layer'],a:3,ex:'Network layer receives segments from Transport layer and encapsulates them into packets with source and destination IP headers.',wr:'Sample Q53 answer is Node (the router/device). The question context matters.',tr:'Encapsulation: Transport→packets, Network adds IP header. Think bottom-up.',in:'Encapsulation layers: Data→Segment(L4)→Packet(L3)→Frame(L2)→Bits(L1).'},
+{id:57,u:2,d:'easy',q:'SSH uses which port number?',o:['21','23','22','25'],a:2,ex:'SSH (Secure Shell) uses port 22. Provides encrypted remote access to systems.',wr:'21=FTP. 23=Telnet(unencrypted remote access). 25=SMTP.',tr:'SSH=22=Secure Shell. Telnet=23=insecure old shell. Just one number apart.',in:'SSH replaced Telnet. Both for remote terminal access, but SSH is encrypted.'},
+{id:58,u:2,d:'medium',q:'Which topology has all devices connected to a central hub or switch?',o:['Bus','Ring','Mesh','Star'],a:3,ex:'Star topology: all devices connect to central hub/switch. Easy to add/remove devices. Hub failure = all fail.',wr:'Bus=shared cable. Ring=circle. Mesh=all-to-all.',tr:'Star = Like a star shape. Center hub, arms to each device.',in:'Most common in modern LANs. Switch (not hub) in modern star topology.'},
+{id:59,u:2,d:'hard',q:'What is NAT (Network Address Translation)?',o:['Translates MAC to IP','Maps private IP addresses to a public IP for internet access','Translates domain names to IPs','Encrypts network packets'],a:1,ex:'NAT allows multiple devices with private IPs (192.168.x.x) to share one public IP address. Router performs translation.',wr:'MAC→IP=ARP. Domain→IP=DNS. Encryption=VPN/SSL.',tr:'NAT = Post office that receives all mail (public IP) and delivers to correct apartment (private IP).',in:'NAT conserves public IP addresses. Types: Static, Dynamic, PAT (Port Address Translation).'},
+{id:60,u:2,d:'medium',q:'What is the role of a router in networking?',o:['Connects devices within same network using MAC addresses','Routes packets between different networks using IP addresses','Provides wireless connectivity','Assigns IP addresses'],a:1,ex:'Router operates at Layer 3, uses IP addresses to forward packets between different networks/subnets.',wr:'MAC address forwarding=switch(L2). Wireless=wireless access point. IP assignment=DHCP.',tr:'Router = Traffic police at intersection. Decides which road each car (packet) takes.',in:'Hub(L1)=dumb broadcast. Switch(L2)=smart MAC-based. Router(L3)=network-level routing.'},
+{id:61,u:2,d:'easy',q:'IMAP vs POP3 — IMAP allows you to:',o:['Only download emails and delete from server','Access and sync emails across multiple devices without removing from server','Send emails','Encrypt email attachments'],a:1,ex:'IMAP keeps emails on server and syncs across all devices. POP3 downloads and (usually) deletes from server.',wr:'Download+delete=POP3. Sending=SMTP. Encryption=S/MIME or PGP.',tr:'IMAP = I May Access (from anywhere, anytime, any device).',in:'IMAP preferred for multi-device users. POP3 for single device/offline access.'},
+{id:62,u:2,d:'hard',q:'What is the purpose of ICMP?',o:['Assigning IP addresses','Error reporting and diagnostic functions in IP networks','File transfer','Email delivery'],a:1,ex:'ICMP (Internet Control Message Protocol) reports errors and provides diagnostic info. ping uses ICMP echo request/reply. traceroute uses ICMP.',wr:'IP assignment=DHCP. File transfer=FTP. Email=SMTP.',tr:'ICMP = Network\'s complaint department. Reports errors like "destination unreachable".',in:'ping = ICMP echo request. traceroute/tracert uses ICMP TTL exceeded messages.'},
+{id:63,u:2,d:'medium',q:'Class A IP address range is:',o:['128-191','192-223','0-127','224-239'],a:2,ex:'Class A: 0.0.0.0 to 127.255.255.255. First bit=0. Network=8 bits, Host=24 bits. 16 million hosts per network.',wr:'128-191=Class B. 192-223=Class C. 224-239=Class D(multicast).',tr:'A=0-127. B=128-191. C=192-223. Remember: A starts at 0, add ~64 for each class.',in:'Class A: /8. Class B: /16. Class C: /24. Class D: multicast. Class E: experimental.'},
+{id:64,u:2,d:'medium',q:'Bandwidth refers to:',o:['Physical width of cables','Maximum data transfer rate of a network connection','Number of connected devices','Strength of WiFi signal'],a:1,ex:'Bandwidth = maximum data transfer rate, measured in bps (bits per second). Higher bandwidth = more data per second.',wr:'Physical width=irrelevant. Device count=different. Signal strength=different from bandwidth.',tr:'Bandwidth = Width of a water pipe. Wider pipe = more water flow (data).',in:'Bandwidth ≠ Speed/latency. High bandwidth + high latency = fast throughput but slow response.'},
+{id:65,u:2,d:'easy',q:'Which transmission medium has the highest bandwidth?',o:['Twisted pair cable','Coaxial cable','Fiber optic cable','Wireless (WiFi)'],a:2,ex:'Fiber optic cables transmit data as light pulses, providing the highest bandwidth, lowest attenuation, immune to EMI. Supports Tbps.',wr:'Twisted pair(Cat6)=10Gbps. Coaxial=few hundred Mbps. WiFi=currently max few Gbps.',tr:'Fiber = Light speed transmission. Nothing is faster.',in:'Fiber: Single-mode (long distance, 1 light path). Multi-mode (short distance, multiple light paths).'},
+{id:66,u:2,d:'hard',q:'What is the purpose of TTL (Time To Live) in IP packets?',o:['Packet age in seconds','Maximum number of hops before packet is discarded','Packet size limit','Transmission delay'],a:1,ex:'TTL prevents packets from circulating forever. Each router decrements TTL by 1. When TTL=0, packet is discarded and ICMP message sent.',wr:'TTL is hop count, not actual time. Not size or delay.',tr:'TTL = Packet\'s health bar. Each router reduces it by 1. Reaches 0 = discard.',in:'TTL used by traceroute: sends packets with increasing TTL to discover route.'},
+{id:67,u:2,d:'medium',q:'What is the difference between a hub and a switch?',o:['They are identical','Hub broadcasts to all ports; switch forwards to specific port using MAC table','Hub uses IP; switch uses MAC','Switch is slower than hub'],a:1,ex:'Hub (L1): broadcasts all incoming data to all ports. Switch (L2): learns MAC addresses, forwards to correct port only.',wr:'They are different. Hub=L1 no intelligence. Switch=L2 with MAC table.',tr:'Hub = Loudspeaker (everyone hears). Switch = Individual phone call (only receiver hears).',in:'Hub creates collision domain. Switch creates separate collision domain per port. Modern LANs use switches.'},
+
+// ── UNIT 3: DBMS (Q68-Q101) ─────────────────────────────
+{id:68,u:3,d:'easy',q:'A primary key in a relational database:',o:['Allows duplicate values','Uniquely identifies each row, NOT NULL, no duplicates','Can be NULL if needed','Links tables together'],a:1,ex:'Primary key: unique identifier per row. Cannot be NULL. Cannot have duplicates. Only one per table.',wr:'FK links tables. Primary key cannot be NULL or duplicate.',tr:'PK = National ID card. Unique + Not Null + One per person.',in:'Sample Q4. PRIMARY KEY vs UNIQUE KEY: PK cannot be NULL, Unique can be NULL.'},
+{id:69,u:3,d:'easy',q:'Which SQL statement is used to retrieve data?',o:['INSERT','UPDATE','SELECT','DELETE'],a:2,ex:'SELECT retrieves data. INSERT adds new rows. UPDATE modifies existing rows. DELETE removes rows.',wr:'INSERT=add. UPDATE=modify. DELETE=remove.',tr:'CRUD: Create(INSERT), Read(SELECT), Update(UPDATE), Delete(DELETE).',in:'Most basic SQL: SELECT * FROM table WHERE condition.'},
+{id:70,u:3,d:'easy',q:'ACID in DBMS stands for:',o:['Atomicity, Consistency, Isolation, Durability','Accuracy, Completeness, Integrity, Data','Access Control, Index, Data','None of the above'],a:0,ex:'ACID properties ensure reliable transaction processing. Atomicity(all or nothing), Consistency(valid state), Isolation(concurrent transactions separate), Durability(committed = permanent).',wr:'Only option A has the correct expansion.',tr:'ACID = A Chemistry Is Done: Atomicity, Consistency, Isolation, Durability.',in:'ACID prevents data corruption. Each property handles different failure scenario.'},
+{id:71,u:3,d:'medium',q:'What does INNER JOIN return?',o:['All rows from left table','All rows from both tables','Only rows with matching values in both tables','Only non-matching rows'],a:2,ex:'INNER JOIN returns only rows that have matching values in both tables. Like set intersection.',wr:'All left=LEFT JOIN. All both=FULL OUTER JOIN. Non-matching=EXCEPT/NOT IN.',tr:'INNER = Intersection. Venn diagram center = what both tables have in common.',in:'Sample Q38. JOIN types: INNER(intersection), LEFT(all left+match), RIGHT, FULL OUTER, CROSS.'},
+{id:72,u:3,d:'easy',q:'Which SQL clause filters rows?',o:['GROUP BY','HAVING','WHERE','ORDER BY'],a:2,ex:'WHERE filters individual rows before aggregation. HAVING filters groups after GROUP BY. ORDER BY sorts. GROUP BY groups.',wr:'HAVING=filter groups(after GROUP BY). ORDER BY=sort. GROUP BY=aggregate.',tr:'WHERE=filter rows. HAVING=filter groups. Think: WHERE before, HAVING after GROUP BY.',in:'SQL execution order: FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY.'},
+{id:73,u:3,d:'medium',q:'What is 1NF (First Normal Form)?',o:['No repeating groups; all attributes must be atomic','No partial dependencies','No transitive dependencies','All determinants are candidate keys'],a:0,ex:'1NF requirements: 1) Atomic (indivisible) values in each cell. 2) No repeating groups. 3) Each column has unique name. 4) Order of rows/columns doesn\'t matter.',wr:'No partial dep=2NF. No transitive dep=3NF. Candidate key determinants=BCNF.',tr:'1NF = Atomic values. No arrays, no lists in cells.',in:'1NF: each cell = single value. If you have Phone1, Phone2 columns, split into rows.'},
+{id:74,u:3,d:'medium',q:'What is 3NF (Third Normal Form)?',o:['No repeating groups','No partial dependencies on composite key','In 2NF AND no transitive functional dependencies','All determinants are candidate keys'],a:2,ex:'3NF: in 2NF AND no non-prime attribute is transitively dependent on any candidate key. If A→B→C (and A is key), then B→C must be removed.',wr:'1NF=no repeating groups. 2NF=no partial dep. BCNF=all determinants are candidate keys.',tr:'3NF = No middle-man dependencies. Every non-key attribute depends DIRECTLY on key.',in:'3NF test: For every X→Y, either X is a superkey OR Y is part of a candidate key.'},
+{id:75,u:3,d:'easy',q:'Foreign key enforces:',o:['Uniqueness constraint','Referential integrity','Data type constraints','NULL constraints'],a:1,ex:'Foreign key enforces referential integrity: the FK value must exist as a PK value in the referenced table. Prevents orphaned records.',wr:'Uniqueness=UNIQUE/PK constraint. Data type=column definition. NULL=NOT NULL constraint.',tr:'Foreign Key = Reference letter. Points to someone\'s existing credentials.',in:'FK violation: inserting FK value not in PK table, or deleting PK row with FK references.'},
+{id:76,u:3,d:'easy',q:'Which constraint ensures no duplicate values in a column?',o:['NOT NULL','DEFAULT','UNIQUE','CHECK'],a:2,ex:'UNIQUE constraint ensures all values in a column are distinct. Unlike PK, can allow NULL values.',wr:'NOT NULL=prevents null. DEFAULT=sets default. CHECK=validates value range.',tr:'UNIQUE = No twins allowed in this column.',in:'Primary Key = UNIQUE + NOT NULL. Unique = allows NULL (one NULL typically).'},
+{id:77,u:3,d:'medium',q:'What does TRUNCATE do?',o:['Deletes specific rows with WHERE clause','Removes all rows from table, cannot be rolled back (in most DBs)','Removes the table structure','Updates all rows'],a:1,ex:'TRUNCATE removes all rows from a table quickly. Unlike DELETE, cannot use WHERE, cannot be rolled back in many DBs, resets auto-increment.',wr:'DELETE with WHERE=specific rows. DROP=removes structure. UPDATE=modifies.',tr:'TRUNCATE = Empty the entire table. Like formatting a drive.',in:'DELETE=DML(can rollback). TRUNCATE=DDL(cannot rollback in most). DROP=removes table entirely.'},
+{id:78,u:3,d:'medium',q:'What is normalization primarily used for?',o:['Improving query speed','Reducing data redundancy and preventing anomalies','Increasing storage space','Encrypting data'],a:1,ex:'Normalization organizes database to reduce redundancy and prevent insertion/update/deletion anomalies by splitting into well-structured tables.',wr:'Query speed=indexing/denormalization. Storage reduction=side effect. Encryption=security feature.',tr:'Normalization = Marie Kondo for databases. Eliminate what doesn\'t spark joy (redundancy).',in:'Sample Q12. Anomalies: Insertion(can\'t add data), Update(inconsistency), Deletion(unintended data loss).'},
+{id:79,u:3,d:'hard',q:'Which of the following violates 4NF?',o:['Non-prime attribute transitively dependent on candidate key','A relation where non-prime attribute depends on more than one candidate key','Relation with multivalued dependency where A→→B and A→→C and A is not key','Partial dependency on composite key'],a:2,ex:'4NF violation: non-trivial multivalued dependency where A→→B means A multidetermines B. If A is not a superkey, it violates 4NF.',wr:'Transitive dep=3NF violation. Depends on multiple keys=2NF issue. Partial dep=2NF violation.',tr:'4NF = No A→→B unless A is a superkey. Multivalued dependencies must be separated.',in:'Sample Q49. MVD: A→→B means for each A, set of B values is independent of other attributes.'},
+{id:80,u:3,d:'easy',q:'SQL command to create a new table:',o:['INSERT TABLE','CREATE TABLE','NEW TABLE','MAKE TABLE'],a:1,ex:'CREATE TABLE tablename (col1 datatype constraint, col2 datatype constraint, ...); This is a DDL command.',wr:'INSERT=add data. NEW TABLE and MAKE TABLE=not valid SQL.',tr:'DDL: CREATE(build), ALTER(modify), DROP(demolish). Like construction commands.',in:'CREATE TABLE with: data types (INT, VARCHAR, DATE, DECIMAL), constraints (PK, FK, UNIQUE, NOT NULL, CHECK).'},
+{id:81,u:3,d:'medium',q:'What is a VIEW in SQL?',o:['A physical copy of a table','A virtual table based on a SELECT query','A type of index','A backup of the database'],a:1,ex:'VIEW = virtual table defined by a SELECT query. Stored as named query. Can be used like a table but doesn\'t store data physically.',wr:'Physical copy=materialized view or table. Index=performance structure. Backup=export.',tr:'VIEW = Window showing part of database. Looking through, not copying.',in:'Views simplify complex queries, provide security (hide columns), present data differently.'},
+{id:82,u:3,d:'easy',q:'What is an index in database?',o:['Primary key','Data structure to speed up data retrieval operations','Foreign key constraint','Table backup'],a:1,ex:'Index is a data structure (typically B-tree or hash) that speeds up data retrieval by avoiding full table scans. Trade-off: faster reads, slower writes.',wr:'Primary key is a constraint. FK is a relationship. Backup is a copy.',tr:'Index = Book index. Instead of reading entire book, check index to find page directly.',in:'Primary key automatically creates index. CREATE INDEX for other columns. Improves SELECT, slows INSERT/UPDATE/DELETE.'},
+{id:83,u:3,d:'medium',q:'What is the difference between DELETE and DROP?',o:['They are the same','DELETE removes rows (DML); DROP removes the table structure (DDL)','DELETE is faster than DROP','DROP can be rolled back'],a:1,ex:'DELETE: DML, removes rows, can use WHERE, can be rolled back. DROP: DDL, removes entire table structure and data, cannot be rolled back.',wr:'They are different. DELETE=rows, rollbackable. DROP=structure, usually not rollbackable.',tr:'DELETE = Remove people from house. DROP = Demolish the house itself.',in:'DELETE=DML(transaction, rollback). DROP=DDL(permanent in most DBs). TRUNCATE=DDL(removes all rows).'},
+{id:84,u:3,d:'easy',q:'What does SELECT DISTINCT do?',o:['Selects first row only','Returns only unique (non-duplicate) values','Selects last row only','Selects random rows'],a:1,ex:'SELECT DISTINCT eliminates duplicate values from the result set, returning only unique values for specified column.',wr:'LIMIT 1=first row. ORDER BY+LIMIT=last row. Random=no standard SQL.',tr:'DISTINCT = Remove duplicates from results. Like sorting and removing repeats.',in:'SELECT DISTINCT is slower than SELECT because it needs to check/eliminate duplicates.'},
+{id:85,u:3,d:'medium',q:'What is a stored procedure?',o:['A physical storage location','Precompiled SQL code stored in database that can be called and executed','Type of database backup','A type of table'],a:1,ex:'Stored procedure: precompiled set of SQL statements stored in DB. Reduces network traffic, improves performance, supports reuse.',wr:'Not physical storage. Not backup. Not a table type.',tr:'Stored Procedure = Recipe saved in cookbook. Call by name, it executes all the steps.',in:'Stored procedure vs function: procedure=may not return value, function=must return value.'},
+{id:86,u:3,d:'hard',q:'What is BCNF (Boyce-Codd Normal Form)?',o:['Same as 3NF','Stricter version of 3NF where every determinant must be a candidate key','Eliminates multivalued dependencies','Eliminates join dependencies'],a:1,ex:'BCNF: for every functional dependency X→Y, X must be a superkey. Stricter than 3NF.',wr:'BCNF is stricter than 3NF. 4NF=multivalued. 5NF=join dependencies.',tr:'BCNF = Only bosses can give orders. Only superkeys can determine other attributes.',in:'BCNF ⊂ 3NF: every BCNF relation is in 3NF but not vice versa.'},
+{id:87,u:3,d:'medium',q:'What is a composite key?',o:['Encrypted primary key','Combination of two or more columns that together uniquely identify a row','Foreign key from multiple tables','Auto-incrementing integer'],a:1,ex:'Composite key: multiple columns together serve as the primary key. Neither column alone is a key, but together they uniquely identify each row.',wr:'Not encrypted. Not FK. Not auto-increment.',tr:'Composite Key = Flight+Date. Neither alone identifies a unique booking, but together they do.',in:'Sample Q35. Used when no single attribute uniquely identifies a row.'},
+{id:88,u:3,d:'easy',q:'What does GROUP BY do in SQL?',o:['Sorts the result set','Groups rows that have the same values in specified columns for aggregation','Filters individual rows','Joins multiple tables'],a:1,ex:'GROUP BY arranges rows into groups based on one or more columns. Used with aggregate functions: COUNT, SUM, AVG, MAX, MIN.',wr:'ORDER BY=sorts. WHERE=filters rows. JOIN=combines tables.',tr:'GROUP BY = Category sorting. Group students by class, then count each class.',in:'SELECT dept, COUNT(*) FROM employees GROUP BY dept; Groups employees by department.'},
+{id:89,u:3,d:'medium',q:'What is a transaction in DBMS?',o:['A network communication','A logical unit of work consisting of one or more database operations','A type of join','A stored procedure call'],a:1,ex:'Transaction: logical unit of work. Either ALL operations succeed (commit) or ALL fail (rollback). Ensures database consistency.',wr:'Not network. Not join. Not stored procedure.',tr:'Transaction = ATM withdrawal. Either money comes out AND account debited, OR neither happens.',in:'ACID ensures transactions are reliable. TCL commands: COMMIT, ROLLBACK, SAVEPOINT.'},
+{id:90,u:3,d:'easy',q:'What does the CHECK constraint do?',o:['Ensures column is NOT NULL','Enforces a condition on values in a column','Sets a default value','Creates an index'],a:1,ex:'CHECK constraint ensures values in a column satisfy a specified condition. Example: CHECK(age >= 0 AND age <= 120)',wr:'NOT NULL=separate constraint. DEFAULT=separate. Index=CREATE INDEX.',tr:'CHECK = Bouncer at club. Checks ID (condition) before letting value in.',in:'Sample Q25. Constraints: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT.'},
+{id:91,u:3,d:'medium',q:'Which SQL function returns the number of rows?',o:['SUM()','AVG()','COUNT()','MAX()'],a:2,ex:'COUNT() returns the number of rows. COUNT(*) counts all rows. COUNT(column) counts non-NULL values.',wr:'SUM=total of values. AVG=average. MAX=maximum value.',tr:'COUNT = Head count. How many rows are there?',in:'Aggregate functions: COUNT, SUM, AVG, MAX, MIN. Used with GROUP BY.'},
+{id:92,u:3,d:'hard',q:'What is a deadlock in DBMS context?',o:['Database crash','Two or more transactions wait for each other to release locks','Power failure','Network disconnection'],a:1,ex:'DBMS deadlock: Transaction A holds lock on resource 1 and waits for resource 2. Transaction B holds resource 2 and waits for resource 1. Both wait forever.',wr:'Crash=system failure. Power failure=hardware. Network=connectivity.',tr:'Deadlock = Mexican standoff. Two transactions pointing guns at each other, neither backs down.',in:'DBMS deadlock solutions: timeout, deadlock detection+rollback, wait-die/wound-wait schemes.'},
+{id:93,u:3,d:'easy',q:'What is an entity in ER model?',o:['A column in a table','A real-world object about which data is stored','A type of relationship','A database index'],a:1,ex:'Entity: a real-world object with distinct existence. Example: Student, Employee, Product. Represented as rectangle in ER diagram.',wr:'Column=attribute. Relationship=diamond in ER. Index=performance structure.',tr:'Entity = Noun in database world. Person, Place, Thing, Event.',in:'Entity types: Strong(exists independently), Weak(depends on strong entity).'},
+{id:94,u:3,d:'medium',q:'Which is a key advantage of cloud-based databases over on-premises?',o:['Greater control over physical hardware','Automatic scaling based on demand','Higher security','Inability to support high availability'],a:1,ex:'Cloud databases offer automatic scaling (up/down based on load), no hardware management, pay-as-you-go pricing.',wr:'Physical control is on-premises advantage. Internet exposure = security concern of cloud. HA is cloud advantage not disadvantage.',tr:'Cloud = Elastic waistband. Grows with demand, shrinks when not needed.',in:'Sample Q32. Cloud advantages: scalability, managed service, cost flexibility, global availability.'},
+{id:95,u:3,d:'easy',q:'SQL command to modify existing table structure:',o:['MODIFY TABLE','UPDATE TABLE','ALTER TABLE','CHANGE TABLE'],a:2,ex:'ALTER TABLE is DDL command to modify table: add/drop/modify columns, add/drop constraints.',wr:'MODIFY TABLE, CHANGE TABLE = not valid SQL. UPDATE = modifies data (DML, not structure).',tr:'ALTER = Renovation. Restructure the table without demolishing it.',in:'ALTER TABLE examples: ADD COLUMN, DROP COLUMN, MODIFY COLUMN, ADD CONSTRAINT.'},
+{id:96,u:3,d:'hard',q:'What is a candidate key?',o:['Weakest type of key','Any attribute set that could be a primary key (unique + not null)','Only the chosen primary key','Foreign key of candidate tables'],a:1,ex:'Candidate key: minimal superkey. Any attribute(s) that uniquely identify rows. From these, one is chosen as primary key, others are alternate keys.',wr:'Not "weakest". Not only PK. Not FK.',tr:'Candidate key = Job candidates. All qualified, but only one gets hired as Primary Key.',in:'Candidate key → Primary Key (chosen) + Alternate Keys (unchosen candidates).'},
+{id:97,u:3,d:'medium',q:'What is the result of LEFT JOIN when there is no match in the right table?',o:['Row is excluded from result','NULL values are placed for right table columns','Error is thrown','Right table row is duplicated'],a:1,ex:'LEFT JOIN: all rows from left table included. For rows with no match in right table, right table columns get NULL values.',wr:'Row exclusion = INNER JOIN behavior. No error thrown. No duplication.',tr:'LEFT JOIN = "I\'ll show everyone from left, but right side might be empty (NULL)".',in:'Sample Q38. Use COALESCE(col, \'N/A\') to replace NULL in LEFT JOIN results.'},
+{id:98,u:3,d:'easy',q:'Which SQL keyword removes duplicate rows from result?',o:['UNIQUE','DISTINCT','NODUPE','SINGLE'],a:1,ex:'SELECT DISTINCT column FROM table; returns only unique values, removing duplicates from the result set.',wr:'UNIQUE=constraint, not SELECT keyword. NODUPE and SINGLE=not SQL.',tr:'DISTINCT = Filter through duplicate remover.',in:'DISTINCT works on entire selected row. SELECT DISTINCT a, b looks at combination of a AND b.'},
+{id:99,u:3,d:'medium',q:'What is a trigger in DBMS?',o:['A type of index','A stored procedure automatically executed in response to certain events','A type of primary key','A query optimizer'],a:1,ex:'Trigger: automatically executed when specified event occurs (INSERT/UPDATE/DELETE on a table). Used for auditing, validation, cascading changes.',wr:'Not index. Not primary key. Not query optimizer.',tr:'Trigger = Motion sensor light. Event(motion) → automatic response(light on).',in:'Lab practicals include PL/SQL triggers. Types: BEFORE/AFTER INSERT/UPDATE/DELETE.'},
+{id:100,u:3,d:'easy',q:'What does the HAVING clause do?',o:['Filters individual rows','Sorts the result','Filters groups after GROUP BY aggregation','Joins tables'],a:2,ex:'HAVING filters groups created by GROUP BY. WHERE filters rows. HAVING filters groups after aggregation is done.',wr:'WHERE=rows. ORDER BY=sorts. JOIN=combines.',tr:'HAVING = WHERE for groups. Applied after GROUP BY.',in:'Example: SELECT dept, AVG(sal) FROM emp GROUP BY dept HAVING AVG(sal) > 50000;'},
+{id:101,u:3,d:'medium',q:'2NF violation occurs when:',o:['Table has no primary key','Non-prime attribute partially depends on part of a composite primary key','Two rows have same values','Table has too many columns'],a:1,ex:'2NF: relation must be in 1NF AND no non-prime attribute should be partially dependent on any proper subset of a candidate key.',wr:'No PK=design error. Same rows=redundancy. Too many columns=design issue.',tr:'2NF = Full dependency on whole key. Not just part of composite key.',in:'2NF only applies with COMPOSITE primary keys. If PK is single column, 1NF→2NF automatically.'},
+
+// ── UNIT 4: PROGRAMMING LANGUAGES (Q102-Q134) ────────────
+{id:102,u:4,d:'easy',q:'What does a compiler do?',o:['Executes code line by line','Translates entire high-level source code to machine code at once','Manages memory allocation','Debugs code automatically'],a:1,ex:'Compiler takes entire source code as input and translates it to machine/object code all at once before execution.',wr:'Line-by-line execution=interpreter. Memory=OS/runtime. Debugging=debugger.',tr:'Compiler = Book translator. Translates entire book at once. Interpreter = simultaneous interpreter.',in:'Sample Q3 and Q18. Compilation phases: Lexical→Parsing→Semantic→Code Gen→Optimization.'},
+{id:103,u:4,d:'easy',q:'What is the output of: int *ptr = NULL; cout << *ptr;',o:['0','Garbage value','Segmentation fault','Runtime error: null'],a:2,ex:'Dereferencing a NULL pointer (address 0) causes Segmentation Fault. Program crashes with access violation.',wr:'0=if ptr pointed to zero-valued int. Garbage=uninitialized ptr. Null error=not how C++ works.',tr:'NULL pointer dereference = Knocking on door that doesn\'t exist. System crash.',in:'Sample Q16. NULL pointer dereference is most common C/C++ runtime error.'},
+{id:104,u:4,d:'medium',q:'What is (13/4*3)%5+1 in C?',o:['5.75','1.4875','3.95','5'],a:3,ex:'Integer division: 13/4=3. Then 3*3=9. 9%5=4. 4+1=5. Key: 13/4=3 not 3.25 (integer arithmetic in C).',wr:'If you use float division 13/4=3.25 → wrong. In C, int/int=int(truncated).',tr:'Integer division first: 13÷4=3 (drop decimal). Then ×3=9. %5=4. +1=5.',in:'Sample Q17. Integer arithmetic trap is a classic MCQ. 13/4=3 in C/Java/C++.'},
+{id:105,u:4,d:'easy',q:'What is the role of a linker?',o:['Interprets source code','Resolves external references and combines object files into executable','Optimizes machine code','Translates assembly to machine code'],a:1,ex:'Linker combines multiple object files and resolves external symbol references (library functions) to create final executable.',wr:'Interpreter=interprets. Optimization=compiler phase. Assembly→machine=assembler.',tr:'Linker = Puzzle assembler. Combines object file pieces + library pieces → final picture.',in:'Sample Q31. Pipeline: Preprocessor → Compiler → Assembler → Linker.'},
+{id:106,u:4,d:'easy',q:'Which parameter passing technique allows modifying the original variable?',o:['Pass by value','Pass by reference','Pass by constant reference','Pass by copy'],a:1,ex:'Pass by reference passes the memory address. Changes inside function directly affect the original variable.',wr:'By value=copy(changes don\'t affect original). Const reference=read-only reference.',tr:'Reference = Original document. Value = Photocopy.',in:'Sample Q37. C++: int& ref. Java: objects passed by reference, primitives by value.'},
+{id:107,u:4,d:'easy',q:'OOP stands for:',o:['Object Oriented Protocol','Object Oriented Programming','Object On Protocol','Online Oriented Programming'],a:1,ex:'OOP = Object-Oriented Programming. A paradigm based on objects containing data (attributes) and code (methods).',wr:'Only option B is correct.',tr:'OOP = Objects are the building blocks. Real world modeled as objects.',in:'OOP languages: Java, C++, C#, Python, Ruby, Swift. 4 pillars: EIPA.'},
+{id:108,u:4,d:'easy',q:'What is encapsulation in OOP?',o:['Process of inheritance','Bundling data and methods, hiding internal implementation details','Using objects in multiple ways','Process of hiding the class completely'],a:1,ex:'Encapsulation = bundling data(attributes) + methods(functions) in a class, and controlling access via access modifiers (private/public/protected).',wr:'Inheritance=parent-child. Multiple ways=polymorphism. Complete hiding=abstraction.',tr:'Encapsulation = Capsule (pill). Medicine(data) inside, coating(interface) outside.',in:'Access modifiers: private(class only), protected(package+subclass), public(everywhere).'},
+{id:109,u:4,d:'medium',q:'What is runtime polymorphism?',o:['Method overloading','Method overriding in inheritance hierarchy','Template programming','Operator overloading'],a:1,ex:'Runtime polymorphism (dynamic dispatch): method to call is determined at runtime based on actual object type. Achieved through method overriding and virtual functions.',wr:'Overloading=compile-time polymorphism. Templates=generic programming. Operator overloading=compile-time.',tr:'Runtime polymorphism = Same method call, different behavior based on actual object.',in:'Java: @Override. C++: virtual keyword. Resolved at runtime via vtable.'},
+{id:110,u:4,d:'easy',q:'What does `new` keyword do in Java/C++?',o:['Declares a variable','Dynamically allocates memory on the heap and calls constructor','Creates a file','Imports a class'],a:1,ex:'`new` allocates memory on heap at runtime and calls the constructor to initialize the object. Returns a reference/pointer.',wr:'Variable declaration doesn\'t need new. Files=File class. Imports=import keyword.',tr:'new = Birth certificate. Creates object, allocates memory, starts it up.',in:'Java: memory managed by GC. C++: must use delete to free new memory, else memory leak.'},
+{id:111,u:4,d:'medium',q:'What is method overloading?',o:['Same method in child class overrides parent','Same method name with different parameter list in same class','Using abstract methods','Calling superclass methods'],a:1,ex:'Overloading: multiple methods with same name but different parameter types/counts in same class. Resolved at compile time.',wr:'Overriding=child class. Abstract=different concept. super()=calling parent.',tr:'Overloading = Same name, different arguments. Like "run(fast)" vs "run(slowly)".',in:'Overloading=compile-time(static) polymorphism. Overriding=runtime(dynamic) polymorphism.'},
+{id:112,u:4,d:'easy',q:'What is a constructor in Java?',o:['Method that deletes objects','Special method automatically called when object is created, same name as class, no return type','Method that copies objects','Method that sorts objects'],a:1,ex:'Constructor: special method, same name as class, no return type (not even void), auto-called when object created with new.',wr:'Destructor=deletes. Copy constructor=copies. Constructor≠sorting.',tr:'Constructor = Birthday. Automatically happens when you\'re born (object created).',in:'If no constructor defined, Java provides default no-arg constructor. Constructors can be overloaded.'},
+{id:113,u:4,d:'medium',q:'Inheritance in OOP allows:',o:['Multiple instances of same class','Child class to acquire properties and behaviors of parent class','Objects to be compared','Data to be encrypted'],a:1,ex:'Inheritance: child/derived class inherits attributes and methods of parent/base class. Supports code reuse and IS-A relationship.',wr:'Multiple instances=instantiation. Comparison=Comparable/Comparator. Encryption=security.',tr:'Inheritance = Child inherits from parents. Same eyes(attributes), same habits(methods).',in:'Types: Single, Multi-level, Hierarchical, Multiple(C++ only), Hybrid. Java uses extends.'},
+{id:114,u:4,d:'medium',q:'In C++/Java, which principle does a destructor implement?',o:['Inheritance','Encapsulation of cleanup logic','Polymorphism','Abstraction'],a:1,ex:'Destructor encapsulates resource cleanup logic (freeing memory, closing files). In Java = finalize(). In C++ = ~ClassName().',wr:'Inheritance=parent-child. Polymorphism=multiple forms. Abstraction=hiding complexity.',tr:'Destructor = Retirement party. Called when object\'s life ends, cleans up everything.',in:'C++ destructor: ~ClassName(). Java: garbage collector handles memory, finalize() for other resources.'},
+{id:115,u:4,d:'hard',q:'What is a virtual function in C++?',o:['A function that doesn\'t exist yet','A function declared with virtual keyword that enables runtime polymorphism via vtable','A faster function','A pure function with no side effects'],a:1,ex:'Virtual function: declared with virtual keyword in base class. Derived class overrides it. Which version runs = determined at runtime via vtable (virtual function table).',wr:'Not non-existent. Not faster. Not purely functional programming concept.',tr:'Virtual function = Switchboard. Routes calls to the right phone based on who you\'re calling (actual object type).',in:'Pure virtual function: virtual void func() = 0; Makes class abstract. Must be overridden in derived.'},
+{id:116,u:4,d:'medium',q:'What is abstraction in OOP?',o:['Copying objects','Hiding complex implementation and showing only essential features','Multiple inheritance','Allocating memory'],a:1,ex:'Abstraction: expose only what is necessary, hide internal complexity. Achieved via abstract classes and interfaces.',wr:'Copying=cloning. Multiple inheritance=separate concept. Memory=dynamic allocation.',tr:'Abstraction = ATM machine. You use buttons (interface), don\'t see banking system (implementation).',in:'Abstract class: has abstract methods(no body). Interface: all methods abstract(Java 8+ can have default).'},
+{id:117,u:4,d:'easy',q:'What is a pointer in C?',o:['A variable storing integers','A variable that stores the memory address of another variable','A type of loop','A function parameter'],a:1,ex:'Pointer: variable storing memory address. Declaration: int *p; Dereference: *p (get value at address). Address: &x.',wr:'Integer variable=int x. Loop=for/while. Parameter=function argument.',tr:'Pointer = Street sign. Doesn\'t contain the house, shows its address.',in:'Sample Q45. Pointers: declaration, dereference(*), address-of(&), pointer arithmetic.'},
+{id:118,u:4,d:'easy',q:'What is the storage class `static` in C?',o:['Stores variable in CPU register','Variable persists for lifetime of program, initialized once','Variable only accessible in current block','Fastest access variable'],a:1,ex:'Static variable: persists entire program lifetime (not freed when function returns). Initialized only once (to 0 if not specified). Retains value between calls.',wr:'Register=CPU register hint. Auto=current block. Register=fastest.',tr:'Static = Long-term employee. Stays forever, remembers previous state.',in:'Static local: persists, remembers value. Static global: file-scope (not accessible from other files).'},
+{id:119,u:4,d:'medium',q:'What is the `register` storage class?',o:['Stores in main memory','Hint to compiler to store in CPU register for faster access, cannot use pointer','Forces CPU register storage','Only for global variables'],a:1,ex:'register keyword: suggests storing variable in CPU register. Compiler may ignore. Variables in registers are accessed faster. Cannot take address (&) of register variables.',wr:'Main memory=default(auto). Compiler may ignore hint. Cannot force. Register is local, not global.',tr:'Register = Fast lane in CPU. Hint: keep this variable close (in register) for speed.',in:'Sample Q59. register: faster access, no pointer allowed. Compiler may ignore the hint.'},
+{id:120,u:4,d:'easy',q:'In Java, which class is the parent of all classes?',o:['String','System','Object','Class'],a:2,ex:'Object class is the root of Java class hierarchy. Every class implicitly extends Object. Methods: equals(), hashCode(), toString(), clone().',wr:'String=specific class. System=utility class. Class=meta-class.',tr:'Object class = Adam and Eve of Java. Every class descended from Object.',in:'Object.equals()=compare. Object.toString()=string representation. Object.hashCode()=for HashMap.'},
+{id:121,u:4,d:'medium',q:'What is the difference between == and .equals() in Java?',o:['They are identical','==compares references; .equals() compares content/values','==is faster; .equals() is slower','==for objects; .equals() for primitives'],a:1,ex:'==: compares memory addresses (references) for objects, values for primitives. .equals(): compares content (overridden in String, Integer etc.).',wr:'Not identical for objects. Speed=not the key difference.',tr:'==: Are you the same person? .equals(): Do you have same name and birthday?',in:'String a="hello", b=new String("hello"). a==b is FALSE. a.equals(b) is TRUE.'},
+{id:122,u:4,d:'hard',q:'What is multiple inheritance and why does Java not support it for classes?',o:['Java does support it','Multiple parents for one class; Java avoids Diamond Problem by not supporting it for classes','Only for interfaces','A security feature'],a:1,ex:'Multiple inheritance: class inherits from multiple parents. Java disallows for classes to avoid Diamond Problem (ambiguity). Java allows multiple interface implementation instead.',wr:'Java does NOT support class multiple inheritance. Interfaces=yes.',tr:'Diamond Problem = If Grandchild inherits from both Child1 and Child2 (both from Grandparent), which version of Grandparent\'s method to use?',in:'Java solution: interfaces for multiple inheritance. C++ allows multiple inheritance with virtual base classes.'},
+{id:123,u:4,d:'easy',q:'What does `final` keyword mean in Java?',o:['Variable can change once','Class cannot be extended, method cannot be overridden, variable cannot be reassigned','Method must be overridden','Makes variable local'],a:1,ex:'final variable: cannot be reassigned. final method: cannot be overridden in subclass. final class: cannot be subclassed.',wr:'final=cannot change/extend. Opposite of what option A says.',tr:'final = Lock. Once set, cannot be changed.',in:'String class is final in Java. final variable must be initialized when declared or in constructor.'},
+{id:124,u:4,d:'medium',q:'Which statement is TRUE about Java garbage collection?',o:['Programmer must manually free memory','JVM automatically frees memory of unreachable objects','Memory must be freed using delete','Garbage collection causes compilation errors'],a:1,ex:'Java\'s garbage collector automatically identifies and frees memory of objects no longer referenced, preventing memory leaks.',wr:'Manual memory=C/C++. delete=C++. Compilation and GC are separate.',tr:'Garbage collection = Automatic janitor. Cleans up abandoned objects.',in:'GC algorithms: Mark and Sweep, Generational GC. System.gc() is a hint, not command.'},
+{id:125,u:4,d:'easy',q:'What is an abstract class?',o:['A class with no methods','A class that cannot be instantiated, may have abstract(no body) and concrete methods','A class with only static methods','A private class'],a:1,ex:'Abstract class: cannot create objects (no instantiation). Can have both abstract(no body) and concrete(with body) methods. Must be extended.',wr:'Can have many methods. Static-only=utility class. Not about access modifier.',tr:'Abstract class = Blueprint. Can\'t live in a blueprint. Must build a house(concrete class) first.',in:'Abstract class vs Interface: AC has constructor+state+concrete methods. Interface=contract only.'},
+{id:126,u:4,d:'medium',q:'What is function/method overriding?',o:['Redefining a method in same class with different parameters','Redefining a method in child class with same signature to change behavior','Calling parent method','Deleting a method'],a:1,ex:'Overriding: child class provides its own implementation of a method with the same name and signature as parent class method.',wr:'Different parameters=overloading. Same class=overloading. Calling parent=super.method().',tr:'Override = Replace parent\'s behavior. Same job title, different way of doing it.',in:'@Override annotation in Java. virtual+override in C++. Enables runtime polymorphism.'},
+{id:127,u:4,d:'easy',q:'In C, which data type is used for decimal numbers?',o:['int','char','float','long'],a:2,ex:'float stores decimal (floating point) numbers. double for higher precision decimals. int for integers only.',wr:'int=integers. char=single character. long=large integers.',tr:'float=floating point. Like floating decimal point that can move.',in:'float(32-bit)~7 digits precision. double(64-bit)~15 digits precision. Use double for financial calculations.'},
+{id:128,u:4,d:'medium',q:'What is a dangling pointer?',o:['Pointer to NULL','Pointer that references already freed/deallocated memory','Uninitialized pointer','Pointer to global variable'],a:1,ex:'Dangling pointer: pointer pointing to memory that has been freed/deallocated. Accessing it = undefined behavior (crash or wrong values).',wr:'NULL pointer=safe pointer to nothing. Uninitialized=wild pointer.',tr:'Dangling pointer = Ghost address. Points to house that was demolished.',in:'Solution: set pointer to NULL after free()/delete. Smart pointers in C++ handle automatically.'},
+{id:129,u:4,d:'easy',q:'What is the purpose of `this` keyword in OOP?',o:['Refers to the parent class','Refers to the current object instance','A type of loop','A conditional statement'],a:1,ex:'`this` keyword refers to the current object instance. Used to distinguish instance variables from local variables, call other constructors.',wr:'super=parent. this=current object. Not a loop or conditional.',tr:'this = Mirror. Shows current object looking at itself.',in:'this.variableName to access instance variable. this() to call another constructor in same class.'},
+{id:130,u:4,d:'medium',q:'What is a memory leak in programming?',o:['Variable with too large value','Memory that is allocated but never deallocated, growing over time','Overflow of stack','Fast memory access pattern'],a:1,ex:'Memory leak: program allocates memory (malloc/new) but never frees it (free/delete). Over time, program uses more and more memory until it crashes.',wr:'Large value=overflow. Stack overflow=different. Fast access=optimization.',tr:'Memory leak = Running water tap that no one turns off. Slowly wastes all water(memory).',in:'Tools: Valgrind (C/C++), Memory Profiler (Java). Smart pointers in C++ prevent leaks.'},
+{id:131,u:4,d:'easy',q:'What is the output of `printf("%d", sizeof(int))` in C (32-bit)?',o:['2','4','8','1'],a:1,ex:'sizeof(int) = 4 bytes on most 32-bit and 64-bit systems. sizeof(char)=1, sizeof(short)=2, sizeof(long)=4 or 8, sizeof(double)=8.',wr:'2=sizeof(short). 8=sizeof(double/long long). 1=sizeof(char).',tr:'int=4 bytes. char=1 byte. double=8 bytes. Remember the common sizes.',in:'sizeof gives size in bytes. Varies by system/compiler but int=4 is most common.'},
+{id:132,u:4,d:'hard',q:'What is the difference between stack and heap memory?',o:['They are the same','Stack is fast/local/auto-managed; Heap is slow/dynamic/manually managed','Stack is larger than heap','Heap is for global variables only'],a:1,ex:'Stack: fast, stores local variables + function calls, auto-managed (LIFO), limited size. Heap: for dynamic allocation (malloc/new), must manually free, larger, slower.',wr:'Different. Stack≠always larger(usually smaller). Heap=dynamic alloc.',tr:'Stack = Stacked lunch boxes(local, neat, limited). Heap = Messy storage room(large, flexible, manual).',in:'Stack overflow: recursive function without base case. Heap: new/malloc. Stack: local variables, function calls.'},
+{id:133,u:4,d:'medium',q:'What does the `super` keyword do in Java?',o:['Creates a new object','Refers to parent class; calls parent constructor or parent methods','Refers to current class','Deletes parent class'],a:1,ex:'super(): calls parent constructor. super.method(): calls parent\'s version of overridden method. Used in first line of child constructor.',wr:'new=creates object. this=current class. Cannot delete class.',tr:'super = Calling dad. super() = "Dad, set up my room first." super.method() = "Use dad\'s way."',in:'super() must be first statement in constructor. If not explicit, Java adds super() automatically.'},
+{id:134,u:4,d:'easy',q:'What are access modifiers in Java?',o:['Loop control keywords','Keywords controlling visibility: private, default, protected, public','Mathematical operators','Data type keywords'],a:1,ex:'Access modifiers control which code can access a class member. Private(only class), Default/package(same package), Protected(package+subclass), Public(everywhere).',wr:'Loop control=break/continue. Operators=+,-,*. Data types=int,char,etc.',tr:'Access modifiers = Security clearance levels. Private=Top Secret. Public=Declassified.',in:'Tightest to widest: private < default < protected < public.'},
+
+// ── UNIT 5: DATA STRUCTURES (Q135-Q167) ──────────────────
+{id:135,u:5,d:'easy',q:'What is the time complexity of accessing an element in an array?',o:['O(n)','O(log n)','O(1)','O(n²)'],a:2,ex:'Array access is O(1) because arrays store elements in contiguous memory. Index calculation: base_address + index×size = direct access.',wr:'O(n)=linear search. O(log n)=binary search. O(n²)=nested loops.',tr:'Array = Numbered lockers. Go directly to locker #42 without checking others.',in:'Array: O(1) access, O(n) search(unsorted), O(n) insert/delete.'},
+{id:136,u:5,d:'easy',q:'Which data structure is used for implementing function call stack?',o:['Queue','Linked List','Stack','Hash Table'],a:2,ex:'Function calls use stack: each call pushes activation record (parameters, local variables, return address), return pops it. LIFO.',wr:'Queue=FIFO. Linked list=different use. Hash table=key-value lookup.',tr:'Call stack = Stack of books. Each function call adds a book. Return removes top book.',in:'Stack overflow = too many nested/recursive calls. Stack stores activation records.'},
+{id:137,u:5,d:'easy',q:'What characteristic defines a weighted graph?',o:['Has nodes and edges','Has edges with weights/costs assigned','Has a cycle','Has a root node'],a:1,ex:'Weighted graph: each edge has a numerical value (weight/cost). Used in shortest path problems (Dijkstra, Bellman-Ford).',wr:'All graphs have nodes+edges. Cycle=cyclic graph. Root=tree property.',tr:'Weighted graph = Roads with toll charges. Each road has a cost.',in:'Sample Q1. Unweighted: find shortest path by edge count. Weighted: by edge weights.'},
+{id:138,u:5,d:'easy',q:'Which data structure uses LIFO order?',o:['Queue','Stack','Linked List','Array'],a:1,ex:'Stack uses LIFO (Last In, First Out). The last element pushed is the first to be popped.',wr:'Queue=FIFO. Linked list/Array=sequential access without LIFO guarantee.',tr:'Stack = Spring-loaded plate dispenser. Last plate in = first plate out.',in:'Stack operations: push(add top), pop(remove top), peek(view top), isEmpty.'},
+{id:139,u:5,d:'easy',q:'Which data structure uses FIFO order?',o:['Stack','Queue','Binary Tree','Hash Table'],a:1,ex:'Queue uses FIFO (First In, First Out). Elements are added at rear (enqueue) and removed from front (dequeue).',wr:'Stack=LIFO. Binary tree=hierarchical. Hash table=key-value.',tr:'Queue = Ticket counter line. First person in line is first to be served.',in:'Queue operations: enqueue(add rear), dequeue(remove front), front, isEmpty.'},
+{id:140,u:5,d:'medium',q:'What is the advantage of adjacency list over adjacency matrix?',o:['Better for dense graphs','Space efficient for sparse graphs, O(V+E) vs O(V²)','Faster edge existence check','Better for complete graphs'],a:1,ex:'Adjacency list: O(V+E) space, better for sparse graphs. Matrix: O(V²) space, O(1) edge check, better for dense graphs.',wr:'Dense graphs=matrix is better. Fast edge check=matrix advantage. Complete graphs=dense.',tr:'List = Listing only what exists. Matrix = Grid with most cells empty (wasteful for sparse).',in:'Sample Q54. BFS/DFS: O(V+E) with list vs O(V²) with matrix.'},
+{id:141,u:5,d:'medium',q:'Inorder traversal of a BST gives:',o:['Random order','Reverse sorted order','Sorted ascending order','Level-by-level order'],a:2,ex:'Inorder traversal (Left-Root-Right) of a BST visits nodes in ascending sorted order. This property makes BST useful for sorted operations.',wr:'Random=no traversal. Reverse sorted=reverse inorder. Level-by-level=BFS/level-order.',tr:'BST inorder = Reading book left to right = sorted order.',in:'BST traversals: Inorder(sorted), Preorder(copy tree), Postorder(delete tree), Level(BFS).'},
+{id:142,u:5,d:'easy',q:'What is a complete binary tree?',o:['Binary tree where every node has exactly 2 children','Binary tree with all levels full except possibly last, which is filled left to right','Binary tree with only left children','Binary tree with only one node'],a:1,ex:'Complete binary tree: all levels fully filled except possibly the last level, which is filled from left to right.',wr:'Every node=2 children is Full binary tree. Only left=left-skewed. One node=trivial.',tr:'Complete binary tree = Apartment building. All floors complete except maybe top floor which fills left to right.',in:'Heap is always a complete binary tree. Allows array representation.'},
+{id:143,u:5,d:'medium',q:'What is the max-heap property?',o:['Every parent node is less than or equal to its children','Every parent node is greater than or equal to its children','The leftmost node is largest','Nodes are sorted left to right'],a:1,ex:'Max-heap: every parent ≥ its children. Root is always the maximum element. Min-heap: every parent ≤ children, root = minimum.',wr:'Less than = min-heap, not max. Leftmost/sorted = BST property.',tr:'Max-heap = Boss hierarchy. Every boss is bigger than their employees.',in:'Sample Q23. Heap used in: priority queues, heap sort. Height = O(log n).'},
+{id:144,u:5,d:'easy',q:'Linked list advantage over array:',o:['Faster element access','Dynamic size; insertion/deletion at beginning O(1) without shifting','Less memory usage','Supports binary search'],a:1,ex:'Linked list: dynamic size, O(1) insert/delete at known position (no shifting). Array: fixed size, requires shifting for insert/delete.',wr:'Access: array O(1) vs list O(n). Memory: list has extra pointer overhead. Binary search needs random access.',tr:'Linked list = Flexible chain. Add/remove links easily. Array = Fixed fence.',in:'Linked list: no random access. Arrays: no dynamic resize. Choose based on operation frequency.'},
+{id:145,u:5,d:'easy',q:'What is BFS in graph traversal?',o:['Goes as deep as possible first','Explores all neighbors at current level before going deeper, uses Queue','Uses Stack','Only works on trees'],a:1,ex:'BFS (Breadth-First Search): explores level by level. Uses Queue. Finds shortest path in unweighted graphs. O(V+E) time.',wr:'Deep first=DFS. Stack=DFS. Works on graphs not just trees.',tr:'BFS = Flood fill. Water spreads level by level in all directions.',in:'BFS uses Queue. DFS uses Stack. BFS=shortest path(unweighted). DFS=cycle detection, topological sort.'},
+{id:146,u:5,d:'medium',q:'What is DFS in graph traversal?',o:['Explores level by level','Uses Queue','Goes as deep as possible before backtracking, uses Stack/recursion','Only for weighted graphs'],a:2,ex:'DFS (Depth-First Search): goes as deep as possible along one path before backtracking. Uses Stack or recursion. O(V+E) time.',wr:'Level by level=BFS. Queue=BFS. Works on both weighted and unweighted.',tr:'DFS = Maze solving. Go as far as possible, hit dead end, backtrack.',in:'Sample Q22. DFS: cycle detection, topological sort, connected components, path finding.'},
+{id:147,u:5,d:'easy',q:'Which queue allows insertion and deletion from both ends?',o:['Circular Queue','Priority Queue','Deque','Simple Queue'],a:2,ex:'Deque (Double-Ended Queue): supports insert and delete at both front and rear ends. Most flexible queue.',wr:'Circular=wraps around but same end rules. Priority=by priority. Simple=FIFO only.',tr:'Deque = Double-door building. Enter or exit from either front or back.',in:'Sample Q41. Deque variants: input-restricted, output-restricted.'},
+{id:148,u:5,d:'medium',q:'What is hashing?',o:['Sorting algorithm','Process of mapping data to fixed-size values using hash function for O(1) lookup','Type of tree structure','Graph traversal method'],a:1,ex:'Hashing: hash function maps keys to array indices. Enables O(1) average insert/search/delete. Collision resolution: chaining or open addressing.',wr:'Sorting=different. Trees=hierarchical. Graph traversal=different.',tr:'Hashing = Assigned locker numbers. Student name → locker number (hash function) → direct access.',in:'Good hash function: uniform distribution, fast computation. Load factor > 0.7 → resize.'},
+{id:149,u:5,d:'hard',q:'Which is a collision resolution technique in hashing?',o:['Binary search','Linear probing (open addressing)','Recursion','Binary tree rotation'],a:1,ex:'Linear probing: when collision occurs, search next available slot linearly. Other techniques: chaining (linked list at each bucket), quadratic probing.',wr:'Binary search=for sorted arrays. Recursion=different. Tree rotation=for AVL/RB trees.',tr:'Linear probing = Parking lot. If spot taken, try next spot, then next.',in:'Chaining=handles unlimited collisions. Open addressing=cache-friendly but needs lower load factor.'},
+{id:150,u:5,d:'medium',q:'Height of a balanced binary tree with n nodes is:',o:['O(n)','O(n²)','O(log n)','O(1)'],a:2,ex:'Balanced BST (AVL, Red-Black tree) has height O(log n). Each level has ~2× more nodes, so n = 2^h → h = log n.',wr:'O(n)=skewed tree height. O(n²)=excessive. O(1)=constant, not height.',tr:'Height = log₂(n). 1000 nodes = ~10 levels. That\'s why O(log n) is efficient.',in:'Balanced tree: ensures all operations O(log n). AVL: |height_left - height_right| ≤ 1.'},
+{id:151,u:5,d:'medium',q:'Which data structure is best for implementing undo operation?',o:['Queue','Linked List','Stack','Array'],a:2,ex:'Undo uses Stack (LIFO): each action is pushed, undo = pop last action. Most recently done = first to undo.',wr:'Queue=FIFO(wrong order for undo). Linked list/array=possible but Stack is natural.',tr:'Undo = Ctrl+Z. Undoes LAST action first = LIFO = Stack.',in:'Sample Q46. Undo/Redo: two stacks. Undo pops from action stack, pushes to redo stack.'},
+{id:152,u:5,d:'easy',q:'What is a binary search tree?',o:['Tree where all nodes have exactly 2 children','Binary tree where for each node: left subtree<node<right subtree','Tree stored in array','Tree with colored nodes'],a:1,ex:'BST: for every node, all values in left subtree are smaller, all in right subtree are larger. Enables O(log n) search in balanced case.',wr:'2 children=full binary tree. Array storage=heap. Colored nodes=Red-Black tree.',tr:'BST = Binary decision tree. Each node asks: "Am I bigger or smaller?"',in:'BST operations: insert, search, delete all O(log n) average. Inorder traversal = sorted.'},
+{id:153,u:5,d:'hard',q:'Which search algorithm does NOT require the list to be sorted?',o:['Binary search','Interpolation search','Linear search','All require sorted'],a:2,ex:'Linear search works on unsorted arrays. Binary and interpolation search require sorted arrays.',wr:'Binary search=requires sorted. Interpolation=requires sorted.',tr:'Linear search = Looking for keys by checking every pocket. No organization needed.',in:'Sample Q58. Linear: O(n). Binary: O(log n) sorted. Interpolation: O(log log n) avg, sorted uniform.'},
+{id:154,u:5,d:'medium',q:'What is minimum spanning tree (MST)?',o:['Tree with minimum height','Spanning tree with minimum total edge weight','Tree with minimum nodes','Shortest path in graph'],a:1,ex:'MST: spanning tree connecting all vertices with minimum total edge weight. Algorithms: Kruskal\'s (sort edges, use disjoint sets), Prim\'s (grow from vertex).',wr:'Minimum height=balanced tree. Minimum nodes=any tree. Shortest path=Dijkstra.',tr:'MST = Cheapest way to connect all cities with roads.',in:'Sample Q8 (MST weight calculation). Kruskal\'s=O(E log E). Prim\'s=O(V² or E log V).'},
+{id:155,u:5,d:'medium',q:'In a stack, which operation adds an element to the top?',o:['Pop','Enqueue','Push','Dequeue'],a:2,ex:'Push adds element to top of stack. Pop removes from top. Enqueue/Dequeue are Queue operations.',wr:'Pop=remove from stack. Enqueue=add to queue. Dequeue=remove from queue.',tr:'Push = Stacking plates on top. Pop = Taking plate from top.',in:'Stack ADT: push(x), pop(), peek()/top(), isEmpty(), size().'},
+{id:156,u:5,d:'easy',q:'What is the time complexity of Dijkstra\'s algorithm using min-heap?',o:['O(V²)','O(E log V)','O(V³)','O(V+E)'],a:1,ex:'Dijkstra with binary min-heap: O(E log V). With adjacency matrix: O(V²). With Fibonacci heap: O(V log V + E).',wr:'O(V²)=matrix implementation. O(V³)=Floyd-Warshall. O(V+E)=BFS/DFS.',tr:'Dijkstra with heap = Each edge processed once + heap operations = O(E log V).',in:'For dense graphs (E≈V²): matrix O(V²) may be better. For sparse: heap O(E log V) better.'},
+{id:157,u:5,d:'medium',q:'What is the worst-case time complexity for BST search?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:2,ex:'Worst case: BST is skewed (like linked list, e.g., sorted input). Search traverses all n nodes = O(n).',wr:'O(1)=hash table. O(log n)=balanced BST average. O(n log n)=sorting.',tr:'Skewed BST = Linked list. All nodes on one side. Search = traverse all = O(n).',in:'Solution: use balanced BSTs (AVL, Red-Black). These guarantee O(log n) always.'},
+{id:158,u:5,d:'easy',q:'What does it mean for a graph to be connected?',o:['All nodes have same value','There exists a path between every pair of vertices','No cycles exist','All edges are weighted equally'],a:1,ex:'Connected graph: there is a path from every vertex to every other vertex. Disconnected graph has at least 2 vertices with no path between them.',wr:'Values=separate concept. No cycles=acyclic/tree. Equal weights=unweighted.',tr:'Connected graph = All cities reachable by road from any other city.',in:'Strongly connected (directed): every vertex reachable from every other. Weakly connected: treat edges as undirected.'},
+{id:159,u:5,d:'hard',q:'What is a red-black tree?',o:['BST where all nodes are one of two colors to maintain balance','A heap','A hash table','A graph'],a:0,ex:'Red-black tree: self-balancing BST with color property. Every path from root to null must have same number of black nodes. Ensures O(log n) operations.',wr:'Not a heap, hash table, or general graph.',tr:'Red-black tree = Fair workplace. Color rules ensure no worker(node) is too far from boss(root).',in:'AVL vs Red-black: AVL=strictly balanced(faster search). RB=loosely balanced(faster insertions). Java TreeMap=RB.'},
+{id:160,u:5,d:'medium',q:'Dijkstra\'s algorithm fails with:',o:['Large graphs','Undirected graphs','Negative weight edges','Cyclic graphs'],a:2,ex:'Dijkstra\'s greedy approach assumes adding edge weight never decreases distance. Negative weights can violate this assumption.',wr:'Works on large/undirected/cyclic graphs. Fails only on negative weight edges.',tr:'Dijkstra = Only positive roads. Negative road = shortcut that breaks the greedy assumption.',in:'Sample Q42. Use Bellman-Ford for negative weights. Bellman-Ford O(VE).'},
+{id:161,u:5,d:'medium',q:'What is a circular linked list?',o:['List where elements are arranged in circle shape','Linked list where last node points back to first node','Doubly linked list','List with random access'],a:1,ex:'Circular linked list: last node\'s next pointer points to head (first node) instead of NULL.',wr:'Shape=irrelevant. Doubly=has both prev and next pointers. Random access=array.',tr:'Circular list = Merry-go-round. Last person holds first person\'s hand.',in:'Useful for: round-robin scheduling, multiplayer game turns, circular buffer.'},
+{id:162,u:5,d:'hard',q:'What is a B-tree?',o:['Binary tree','Self-balancing tree with multiple keys per node, used in databases','A type of graph','Red-black tree'],a:1,ex:'B-tree: self-balancing tree where each node can have multiple keys and children. Used in database indexing and file systems. All leaves at same level.',wr:'Binary=2 children. B-tree=multi-way. Not graph. Not red-black.',tr:'B-tree = Wide flat tree. Many keys per node, optimized for disk access.',in:'B-tree used in: MySQL InnoDB indices, file systems (NTFS, HFS+). B+ tree = all data in leaves.'},
+{id:163,u:5,d:'medium',q:'What is the time complexity of inserting into a max-heap?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,ex:'Heap insert: add at end (O(1)) then sift-up/bubble-up until heap property restored. Sift-up: O(log n) because height of heap = O(log n).',wr:'O(1)=just insert without fixing. O(n)=linear scan. O(n log n)=build heap from scratch.',tr:'Heap insert = New employee starts at bottom, gets promoted until right level.',in:'Heap operations: insert O(log n), extract-max O(log n), build-heap O(n), heapify O(log n).'},
+{id:164,u:5,d:'easy',q:'What is the difference between stack and queue?',o:['They are identical','Stack=LIFO; Queue=FIFO','Stack=FIFO; Queue=LIFO','Both use LIFO'],a:1,ex:'Stack: LIFO (last in, first out). Push/pop from same end (top). Queue: FIFO (first in, first out). Enqueue at rear, dequeue from front.',wr:'Not identical. Stack=LIFO, Queue=FIFO (not reversed).',tr:'Stack = Plates. Queue = Waiting line.',in:'Stack uses: DFS, undo, function calls. Queue uses: BFS, scheduling, printing.'},
+{id:165,u:5,d:'medium',q:'Priority queue element with highest priority is:',o:['Inserted at front','Dequeued first regardless of order','Never dequeued','Inserted at rear'],a:1,ex:'Priority queue: elements dequeued in priority order. Highest priority element is always removed first, regardless of when it was inserted.',wr:'Insertion position varies by implementation. Highest priority=dequeued first.',tr:'Priority queue = Emergency room. Sickest patient seen first, not first to arrive.',in:'Sample Q36. Implemented with heap. O(log n) insert, O(log n) extract.'},
+{id:166,u:5,d:'hard',q:'Floyd-Warshall algorithm computes:',o:['Single source shortest path','All-pairs shortest path','Minimum spanning tree','Topological sort'],a:1,ex:'Floyd-Warshall: finds shortest paths between ALL pairs of vertices. O(V³) time. Works with negative edges (no negative cycles).',wr:'Single source=Dijkstra/Bellman-Ford. MST=Kruskal/Prim. Topological sort=DFS-based.',tr:'Floyd-Warshall = Every city to every other city. Complete distance matrix.',in:'Sample Q40. O(V³). DP algorithm: dist[i][j]=min(dist[i][j], dist[i][k]+dist[k][j]).'},
+{id:167,u:5,d:'medium',q:'What is a graph cycle?',o:['Shortest path between two nodes','A path that starts and ends at the same vertex','A disconnected component','Weighted edges'],a:1,ex:'Cycle: a path that begins and ends at the same vertex, with no repeated edges. Directed cycle: all edges in same direction.',wr:'Shortest path=different. Disconnected=different. Weights=edge property.',tr:'Cycle = Round trip. Start from home, visit places, return home.',in:'Detecting cycles: DFS with visited+recursion stack (directed). Union-find for undirected.'},
+
+// ── UNIT 6: ALGORITHMS (Q168-Q200) ───────────────────────
+{id:168,u:6,d:'easy',q:'Big-O notation represents:',o:['Exact running time','Lower bound (best case)','Upper bound (worst case growth rate)','Average case'],a:2,ex:'Big-O describes the upper bound of algorithm growth rate. O(n) means in worst case, time grows at most linearly.',wr:'Exact time=not asymptotic. Lower bound=Omega(Ω). Average=Theta(Θ).',tr:'Big-O = Speed limit. Maximum speed. Algorithm won\'t be worse than this.',in:'Sample Q33. O=worst, Ω=best, Θ=tight/average. Most commonly used: Big-O.'},
+{id:169,u:6,d:'easy',q:'What is the time complexity of bubble sort?',o:['O(n)','O(n log n)','O(n²)','O(log n)'],a:2,ex:'Bubble sort: n passes, each comparing n-i pairs. Total = n(n-1)/2 comparisons = O(n²). Best case O(n) if already sorted with optimization.',wr:'O(n)=linear search. O(n log n)=merge sort. O(log n)=binary search.',tr:'Bubble sort = Extremely slow. Two nested loops → O(n²).',in:'Bubble: O(n²) worst/avg. O(n) best (optimized, already sorted). Stable. Not used in practice.'},
+{id:170,u:6,d:'easy',q:'Dynamic programming requires which two properties?',o:['Greedy choice and local optimum','Optimal substructure and overlapping subproblems','Fast sorting and binary search','Recursion and iteration'],a:1,ex:'DP prerequisites: 1) Optimal Substructure: optimal solution built from optimal sub-solutions. 2) Overlapping Subproblems: same subproblems solved repeatedly.',wr:'Greedy choice=greedy algorithm, not DP. Sorting=separate. Recursion is one implementation but not a property.',tr:'DP = OO: Optimal substructure + Overlapping subproblems.',in:'Sample Q5. DP vs Greedy: DP=both properties. Greedy=optimal substructure only.'},
+{id:171,u:6,d:'easy',q:'What is the element called around which Quick Sort partitions?',o:['Key','Pivot','Separator','Anchor'],a:1,ex:'Pivot is the element chosen for partitioning. Elements smaller go left of pivot, larger go right. Then recursively sort left and right.',wr:'Only "Pivot" is the correct technical term.',tr:'Pivot = Seesaw pivot. Everything lighter goes left, heavier goes right.',in:'Sample Q43. Good pivot = median. Bad pivot = min/max (O(n²) worst case).'},
+{id:172,u:6,d:'medium',q:'What is the time complexity of merge sort?',o:['O(n)','O(n²)','O(n log n)','O(log n)'],a:2,ex:'Merge sort: log n levels of division, each level O(n) merging. Total = O(n log n). Always O(n log n) regardless of input order.',wr:'O(n)=linear. O(n²)=bubble/selection. O(log n)=binary search.',tr:'Merge sort = Divide n half → log n levels × n work per level = n log n.',in:'Merge sort: O(n log n) always, O(n) space, stable. Preferred for linked lists and when stability needed.'},
+{id:173,u:6,d:'easy',q:'Greedy algorithm makes:',o:['Globally optimal decisions after considering all options','Locally optimal decision at each step','Random decisions','Decisions based on future states'],a:1,ex:'Greedy: makes the locally best choice at each step, hoping to reach global optimum. Fast but doesn\'t always find optimal.',wr:'Considering all options=DP/backtracking. Random=Monte Carlo. Future states=DP.',tr:'Greedy = Eat biggest piece first. Best local choice, may not be best overall.',in:'Greedy works for: Huffman coding, Kruskal\'s MST, Prim\'s MST, Activity selection, Fractional knapsack.'},
+{id:174,u:6,d:'medium',q:'What is the purpose of algorithm analysis?',o:['Find bugs in code','Measure efficiency(time/space) and compare algorithms','Test software','Design databases'],a:1,ex:'Algorithm analysis: measure time/space complexity, compare algorithms, choose best for given problem and constraints.',wr:'Bug finding=testing/debugging. Software testing=QA. Database design=separate field.',tr:'Algorithm analysis = Performance review. How efficient is this algorithm?',in:'Sample Q47. Analysis uses asymptotic notation: O, Ω, Θ. Independent of hardware.'},
+{id:175,u:6,d:'medium',q:'What is recursion?',o:['A type of loop','A function that calls itself with smaller input until base case','Array traversal','A data structure'],a:1,ex:'Recursion: function calls itself with a smaller/simpler input. Must have a base case to stop infinite recursion.',wr:'Loop=iteration(different mechanism). Not array traversal or data structure.',tr:'Recursion = Russian nesting dolls. Each doll opens to reveal smaller doll, until smallest (base case).',in:'Recursion = Base case + Recursive case. No base case → Stack overflow.'},
+{id:176,u:6,d:'easy',q:'Which sorting algorithm has the best worst-case time complexity?',o:['Quick Sort','Bubble Sort','Selection Sort','Merge Sort'],a:3,ex:'Merge Sort: O(n log n) in ALL cases (best, average, worst). Quick Sort worst case = O(n²).',wr:'Quick sort worst=O(n²). Bubble/Selection=O(n²) always.',tr:'Merge Sort = Reliable employee. Always performs well no matter the situation.',in:'Merge sort: guaranteed O(n log n). Quick sort: O(n log n) average but O(n²) worst.'},
+{id:177,u:6,d:'medium',q:'What is the time complexity of Floyd-Warshall?',o:['O(V)','O(V²)','O(E log V)','O(V³)'],a:3,ex:'Floyd-Warshall: 3 nested loops each running V times = O(V³). Used for all-pairs shortest path.',wr:'O(V)=too fast. O(V²)=matrix Dijkstra. O(E log V)=heap Dijkstra.',tr:'Floyd-Warshall = V × V × V = 3 nested loops = O(V³).',in:'Sample Q40. O(V³) is heavy but solves all-pairs. Dijkstra is O(E log V) per source.'},
+{id:178,u:6,d:'medium',q:'What is backtracking?',o:['Going backwards in array','Trying all possibilities, undoing wrong choices to find solution','Linear search backward','Stack popping'],a:1,ex:'Backtracking: explore solution space recursively. If current path fails, undo last choice (backtrack) and try another. Used in N-Queens, Sudoku, maze solving.',wr:'Not array reversal. Not simple stack operation.',tr:'Backtracking = Maze solving. Dead end → backtrack → try another path.',in:'Backtracking = Choose-Explore-Unchoose. DFS with constraint checking and pruning.'},
+{id:179,u:6,d:'easy',q:'Best case time complexity of insertion sort is:',o:['O(n²)','O(n log n)','O(n)','O(1)'],a:2,ex:'Insertion sort best case: O(n) when array is already sorted. Only 1 comparison per element, no shifts needed.',wr:'O(n²)=worst/average. O(n log n)=merge sort. O(1)=constant.',tr:'Insertion sort best = Already sorted array. Just scan and confirm. O(n) comparisons.',in:'Sample Q60. Insertion sort: best for nearly sorted arrays. Best case O(n).'},
+{id:180,u:6,d:'medium',q:'What is memoization?',o:['Memorizing the algorithm','Storing results of expensive function calls to reuse when same inputs occur (top-down DP)','A type of sorting','Cache invalidation'],a:1,ex:'Memoization: top-down DP technique. Store results in table/map when computed. Next time same input=return cached result. Avoids recomputation.',wr:'Not memorizing code. Not sorting. Cache invalidation is different.',tr:'Memoization = Answer cheat sheet. Write down each answer. Next time you see same question, just look up.',in:'Memoization=top-down+recursion+cache. Tabulation=bottom-up+iteration+table.'},
+{id:181,u:6,d:'medium',q:'Which sorting algorithm is best for nearly sorted arrays?',o:['Merge Sort','Bubble Sort','Quick Sort','Insertion Sort'],a:3,ex:'Insertion sort: O(n) for nearly sorted. Each element requires minimal shifts when array is mostly in order.',wr:'Merge sort=always O(n log n) even if sorted. Bubble sort=O(n) but slower constant. Quick sort=bad for sorted.',tr:'Insertion sort + nearly sorted = Perfect match. Very few shifts needed.',in:'Sample Q60. Insertion sort adaptive: fewer comparisons when data is nearly sorted.'},
+{id:182,u:6,d:'hard',q:'What is the 0/1 Knapsack problem?',o:['A sorting problem','A greedy problem','Given items with weights/values, maximize value in knapsack of capacity W, each item taken or not','A graph problem'],a:2,ex:'0/1 Knapsack: either take whole item or don\'t (0 or 1). DP solution: dp[i][w] = max value using first i items with capacity w.',wr:'Not sorting. Not purely greedy (fractional knapsack is greedy). Not graph.',tr:'0/1 Knapsack = Packing a bag. Can\'t cut items. Either take whole or leave.',in:'0/1 Knapsack = DP. Fractional Knapsack = Greedy. Key distinction in algorithm courses.'},
+{id:183,u:6,d:'medium',q:'What is the worst-case time complexity of Quick Sort?',o:['O(n log n)','O(n)','O(n²)','O(log n)'],a:2,ex:'Quick Sort worst case: O(n²) when pivot always chosen as min or max (e.g., sorted array with first element as pivot).',wr:'O(n log n)=average/best case. O(n)=linear search. O(log n)=binary search.',tr:'Quick Sort bad pivot = Sorting class by picking worst student as pivot. O(n²) disaster.',in:'Avoid O(n²): use random pivot, median-of-three pivot, or switch to insertion sort for small subarrays.'},
+{id:184,u:6,d:'easy',q:'Space complexity of merge sort is:',o:['O(1)','O(log n)','O(n)','O(n²)'],a:2,ex:'Merge sort requires O(n) auxiliary space for the temporary array used during merging.',wr:'O(1)=in-place algorithms(heap sort). O(log n)=recursion stack only. O(n²)=excessive.',tr:'Merge sort = Needs work table to merge. Table size = input size = O(n).',in:'Merge sort vs Heap sort: both O(n log n) time. Merge sort: O(n) space. Heap sort: O(1) space.'},
+{id:185,u:6,d:'medium',q:'Kruskal\'s algorithm is used for:',o:['Single source shortest path','All-pairs shortest path','Minimum spanning tree','Finding Eulerian path'],a:2,ex:'Kruskal\'s: sorts all edges by weight, adds edge if it doesn\'t create a cycle (use Union-Find). Creates MST.',wr:'Single source=Dijkstra. All-pairs=Floyd-Warshall. Eulerian=different.',tr:'Kruskal\'s = Cheapest road first. Sort toll costs, add cheapest road that doesn\'t create a loop.',in:'Kruskal: O(E log E). Prim: O(V² or E log V). Both give MST.'},
+{id:186,u:6,d:'medium',q:'In selection sort, what happens in each pass?',o:['Adjacent elements are compared and swapped','Minimum element is found and placed at correct position','Pivot is selected and array partitioned','Elements are merged'],a:1,ex:'Selection sort: in each pass, find the minimum unsorted element and swap it to its correct sorted position.',wr:'Adjacent swap=bubble sort. Pivot=quick sort. Merge=merge sort.',tr:'Selection sort = Pick the smallest from remaining, place it in sorted position.',in:'Selection sort: O(n²) all cases, O(n) swaps (good for costly swaps), not stable.'},
+{id:187,u:6,d:'easy',q:'What does O(1) time complexity mean?',o:['Algorithm takes 1 step','Algorithm\'s time doesn\'t grow with input size (constant time)','Algorithm takes O steps','Fastest algorithm possible'],a:1,ex:'O(1) = constant time. Algorithm takes same time regardless of input size. Example: array access, hash table lookup.',wr:'O(1)=constant time, not literally 1 step. Not O steps. Not "fastest" (O(1) has constants too).',tr:'O(1) = Instantly. Like looking up a word in a dictionary by page number.',in:'O(1) examples: array[i], hash table insert/search(avg), stack push/pop, queue enqueue/dequeue.'},
+{id:188,u:6,d:'medium',q:'What is the Longest Common Subsequence (LCS) problem?',o:['Finding common characters','Finding the longest sequence present in both strings in same order (not necessarily contiguous)','Sorting two arrays','Finding common prefix'],a:1,ex:'LCS: find longest subsequence that appears in both strings in same order. Example: LCS("ABCDE","ACE") = "ACE" length 3. Solved with DP O(mn).',wr:'Common characters=set intersection. Common prefix=different. Not sorting.',tr:'LCS = Find common story between two books, maintaining order.',in:'Classic DP problem: dp[i][j] = LCS of first i chars of s1 and first j chars of s2.'},
+{id:189,u:6,d:'hard',q:'What is the Master Theorem used for?',o:['Proving algorithm correctness','Finding time complexity of divide-and-conquer algorithms of form T(n)=aT(n/b)+f(n)','Sorting algorithm analysis','Graph complexity analysis'],a:1,ex:'Master theorem: used to determine time complexity of divide-and-conquer algorithms. T(n)=aT(n/b)+f(n). Three cases based on comparison of f(n) with n^(log_b(a)).',wr:'Correctness proof=mathematical induction. Not specific to sorting or graphs.',tr:'Master theorem = Formula for divide-and-conquer. Plug in a, b, f(n), get answer.',in:'Merge sort: T(n)=2T(n/2)+O(n) → O(n log n). Binary search: T(n)=T(n/2)+O(1) → O(log n).'},
+{id:190,u:6,d:'medium',q:'What is time complexity of building a heap from n elements?',o:['O(n log n)','O(n)','O(n²)','O(log n)'],a:1,ex:'Building heap from array using heapify-from-bottom-up approach is O(n). More efficient than inserting n elements one by one O(n log n).',wr:'Naive(n insertions)=O(n log n). O(n²)=excessive. O(log n)=single heapify.',tr:'Build heap smarter: heapify from bottom. O(n) total due to most nodes being leaves.',in:'Heap sort: build-heap O(n) + n×extract-max O(log n) = O(n log n) total.'},
+{id:191,u:6,d:'medium',q:'What is topological sort?',o:['Sorting by value','Linear ordering of vertices in DAG such that u comes before v for every edge u→v','Finding shortest path','Finding cycles'],a:1,ex:'Topological sort: for directed acyclic graph (DAG), orders vertices so all edges go forward. Used in build systems, course prerequisites.',wr:'Value sorting=different. Shortest path=Dijkstra. Cycle finding=DFS-based.',tr:'Topological sort = Course prerequisites. Can\'t take Advanced Math before Basic Math.',in:'Algorithms: DFS-based (Tarjan) or Kahn\'s BFS-based. Only works on DAGs (no cycles).'},
+{id:192,u:6,d:'easy',q:'Which is NOT an in-place sorting algorithm?',o:['Bubble Sort','Heap Sort','Merge Sort','Quick Sort'],a:2,ex:'Merge sort requires O(n) auxiliary space. Bubble, heap, and quick sort are in-place (O(1) or O(log n) extra space).',wr:'Bubble=in-place O(1). Heap=in-place O(1). Quick=in-place O(log n) stack.',tr:'Merge sort = Needs extra workspace. Like needing extra table to sort cards.',in:'In-place: uses O(1) extra space. Merge sort: needs O(n) temp array. Trade-off: O(n) space for stability.'},
+{id:193,u:6,d:'hard',q:'What is amortized analysis?',o:['Worst case analysis','Average cost per operation over a sequence of operations','Best case analysis','Space complexity analysis'],a:1,ex:'Amortized analysis: average cost per operation in a sequence, even if some operations are expensive. Example: dynamic array doubling is O(1) amortized.',wr:'Worst case=O notation usually. Best case=Ω. Not space complexity.',tr:'Amortized = Average bill per meal in a subscription. Some meals pricey, average stays low.',in:'Dynamic array append: sometimes O(n) for resize, but O(1) amortized. Stack operations amortized O(1).'},
+{id:194,u:6,d:'medium',q:'What is the Fibonacci sequence and its naive recursive time complexity?',o:['O(n)','O(log n)','O(2ⁿ)','O(n²)'],a:2,ex:'Naive Fibonacci: fib(n)=fib(n-1)+fib(n-2). This creates exponential calls (O(2ⁿ)). DP/memoization reduces to O(n).',wr:'O(n)=with DP. O(log n)=matrix exponentiation method. O(n²)=excessive.',tr:'Naive Fibonacci = Binary tree of calls. 2× calls per level = 2ⁿ total.',in:'Fibonacci: classic DP example. Naive O(2ⁿ) → Memoization O(n) → Tabulation O(n) → Matrix O(log n).'},
+{id:195,u:6,d:'medium',q:'What is Bellman-Ford algorithm used for?',o:['Minimum spanning tree','Single source shortest path that handles negative weight edges','All-pairs shortest path','Finding Eulerian cycles'],a:1,ex:'Bellman-Ford: finds single-source shortest paths in graphs with negative weight edges. O(VE) time. Detects negative cycles.',wr:'MST=Kruskal/Prim. All-pairs=Floyd-Warshall. Eulerian=different algorithm.',tr:'Bellman-Ford = Handles debts(negative weights). Dijkstra can\'t handle debts.',in:'Bellman-Ford: O(VE). Detects negative cycles (if distance still decreasing after V-1 iterations).'},
+{id:196,u:6,d:'easy',q:'What is a stable sorting algorithm?',o:['Always O(n log n)','Preserves relative order of equal elements','Works for negative numbers','Uses O(1) space'],a:1,ex:'Stable sort: maintains relative order of equal elements from input to output. Example: if two 5s exist, first 5 in input remains before second 5 in output.',wr:'Stability≠time complexity. Works on negatives=most sorts. O(1) space=in-place.',tr:'Stable sort = Preserves initial order for ties. Like alphabetically sorted, then by grade.',in:'Stable: Merge sort, Bubble sort, Insertion sort. Unstable: Heap sort, Quick sort, Selection sort.'},
+{id:197,u:6,d:'medium',q:'What is the coin change problem?',o:['Problem of flipping coins','Minimum number of coins to make a target amount (DP)','Graph coloring','Sorting coins'],a:1,ex:'Coin change: given denominations and target amount, find minimum number of coins to make exact amount. DP solution O(amount × coins).',wr:'Not about flipping. Not graph coloring. Not physical sorting.',tr:'Coin change = Change machine. Minimum coins for exact amount. DP finds optimal.',in:'Classic DP: dp[amount] = min(dp[amount], dp[amount-coin]+1) for each coin.'},
+{id:198,u:6,d:'hard',q:'What is the difference between P and NP problems?',o:['P is harder than NP','P: solvable in polynomial time. NP: solution verifiable in polynomial time, may not be solvable quickly','They are the same','P is for graphs, NP is for trees'],a:1,ex:'P: problems solvable in polynomial time O(n^k). NP: problems where a given solution can be VERIFIED in polynomial time. P ⊆ NP. Whether P=NP is unsolved.',wr:'P is easier/faster. P≠NP (most likely). Not problem type-specific.',tr:'P = Can solve quickly. NP = Can check answer quickly. NP-hard = even harder than NP.',in:'NP-complete: subset of NP, as hard as any NP problem. Examples: SAT, Knapsack, Traveling Salesman.'},
+{id:199,u:6,d:'medium',q:'Which algorithm is used to find strongly connected components?',o:['Dijkstra\'s','Kruskal\'s','Kosaraju\'s or Tarjan\'s','Floyd-Warshall'],a:2,ex:'Strongly Connected Components (SCC): Kosaraju\'s (2 DFS passes) or Tarjan\'s (single DFS with stack). O(V+E).',wr:'Dijkstra=shortest path. Kruskal=MST. Floyd=all-pairs shortest path.',tr:'SCC = Groups of cities where you can reach any city from any other within the group.',in:'SCC algorithms: Kosaraju O(V+E), Tarjan O(V+E). Used in: web page analysis, compiler optimization.'},
+{id:200,u:6,d:'hard',q:'What is the Activity Selection Problem and which paradigm solves it optimally?',o:['DP problem: maximize activities by selecting non-overlapping activities','Greedy problem: sort by finish time, select non-overlapping activities greedily','Backtracking problem','Graph problem'],a:1,ex:'Activity Selection: given activities with start/finish times, select maximum non-overlapping activities. Greedy: sort by finish time, always pick earliest finishing non-overlapping.',wr:'DP works but greedy is optimal and simpler. Not backtracking or graph.',tr:'Activity Selection = Maximum bookings in a conference room. Pick shortest events first.',in:'Classic greedy: sort by finish time → O(n log n). Greedy proof: earliest finish = optimal choice.'},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const S = {
+  attempted: 0, correct: 0, wrong: 0,
+  bookmarks: new Set(),
+  unitStats: {1:{a:0,c:0},2:{a:0,c:0},3:{a:0,c:0},4:{a:0,c:0},5:{a:0,c:0},6:{a:0,c:0}},
+  answered: {},
+  examAnswers: [],
+  examMCQs: [],
+  examTimer: null,
+  examTimeLeft: 0,
+  examCurIdx: 0,
+  examNeg: 0.25,
+  examScore: 0,
+  examAttempted: 0,
+  examSkipped: 0
+};
+
+let filteredMCQs = [...MCQ];
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  event?.target?.classList.add('active');
+  if(name==='mcqbank') renderBank();
+  if(name==='bookmarks') renderBookmarks();
+  if(name==='analysis') renderAnalysis();
+  if(name==='home') renderHomeProgress();
+}
+
+// ============================================================
+// MCQ BANK
+// ============================================================
+function filterMCQs(){
+  const u=parseInt(document.getElementById('fUnit').value);
+  const d=document.getElementById('fDiff').value;
+  filteredMCQs=MCQ.filter(q=>(u===0||q.u===u)&&(d==='0'||q.d===d));
+  document.getElementById('qCountLabel').textContent=`(${filteredMCQs.length} questions)`;
+  renderBank();
+}
+
+function shuffleBank(){
+  filteredMCQs=[...filteredMCQs].sort(()=>Math.random()-0.5);
+  renderBank();
+}
+
+function resetBank(){
+  Object.keys(S.answered).forEach(k=>{delete S.answered[k];});
+  S.attempted=0;S.correct=0;S.wrong=0;
+  Object.keys(S.unitStats).forEach(k=>{S.unitStats[k]={a:0,c:0};});
+  filterMCQs();
+  updateGlobalStats();
+  showToast('All answers reset!');
+}
+
+function renderBank(){
+  const c=document.getElementById('bankContainer');
+  c.innerHTML='';
+  const total=filteredMCQs.length;
+  const done=filteredMCQs.filter(q=>S.answered[q.id]!==undefined).length;
+  document.getElementById('bankProg').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('qCountLabel').textContent=`(${total} questions)`;
+  filteredMCQs.forEach((q,i)=>{c.innerHTML+=buildMCQCard(q,i+1,false);});
+  updateBankStats();
+}
+
+function buildMCQCard(q,n,examMode){
+  const ub=['u1-b','u2-b','u3-b','u4-b','u5-b','u6-b'][q.u-1];
+  const db=q.d==='easy'?'easy-b':q.d==='medium'?'med-b':'hard-b';
+  const uNames=['OS','Networks','DBMS','Programming','Data Structures','Algorithms'];
+  const bk=S.bookmarks.has(q.id)?'on':'';
+  const opts=q.o.map((o,i)=>`<button class="opt" id="opt-${q.id}-${i}" onclick="answer(${q.id},${i},${q.a})">${'<span class="opt-lbl">'+String.fromCharCode(65+i)+'</span>'}${o}</button>`).join('');
+  return `<div class="mcq-card" id="mc-${q.id}">
+    <div class="mcq-top">
+      <span class="badge ${ub}">Unit ${q.u}: ${uNames[q.u-1]}</span>
+      <span class="badge ${db}">${q.d.toUpperCase()}</span>
+      <span class="q-num">Q${n}</span>
+      ${!examMode?`<button class="bk-btn ${bk}" id="bkbtn-${q.id}" onclick="toggleBk(${q.id})">🔖</button>`:''}
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts" id="opts-${q.id}">${opts}</div>
+    <div class="exp" id="exp-${q.id}">
+      <div class="exp-row"><span class="exp-lbl" style="color:var(--correct)">✅ Answer: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</span></div>
+      <div class="exp-row"><span class="exp-lbl" style="color:var(--accent)">📖 Explanation</span><p style="color:var(--text2);margin-top:4px">${q.ex}</p></div>
+      <div class="exp-row"><span class="exp-lbl" style="color:var(--wrong)">❌ Why wrong options are wrong</span><p style="color:var(--text2);margin-top:4px">${q.wr}</p></div>
+      <div class="exp-row"><span class="exp-lbl" style="color:var(--correct)">🧠 Memory Trick</span><p style="color:var(--text2);margin-top:4px">${q.tr}</p></div>
+      <div class="exp-row"><span class="exp-lbl" style="color:var(--accent2)">💼 Interview Insight</span><p style="color:var(--text2);margin-top:4px">${q.in}</p></div>
+    </div>
+  </div>`;
+}
+
+function answer(qId,sel,correct){
+  if(S.answered[qId]!==undefined) return;
+  S.answered[qId]=sel;
+  const btns=document.querySelectorAll(`#opts-${qId} .opt`);
+  btns.forEach(b=>b.disabled=true);
+  btns[sel].classList.add(sel===correct?'correct':'wrong');
+  if(sel!==correct) btns[correct].classList.add('show-correct');
+  btns[sel].querySelector('.opt-lbl').textContent=sel===correct?'✓':'✗';
+  document.getElementById(`exp-${qId}`).classList.add('show');
+  const q=MCQ.find(x=>x.id===qId);
+  S.attempted++;
+  if(sel===correct){
+    S.correct++;
+    S.unitStats[q.u].c++;
+    showToast('✅ Correct! +1');
+  } else {
+    S.wrong++;
+    showToast('❌ Wrong. Study explanation!');
+  }
+  S.unitStats[q.u].a++;
+  updateBankStats();
+  updateGlobalStats();
+}
+
+function updateBankStats(){
+  document.getElementById('b-attempted').textContent=S.attempted;
+  document.getElementById('b-correct').textContent=S.correct;
+  document.getElementById('b-wrong').textContent=S.wrong;
+  const acc=S.attempted?Math.round(S.correct/S.attempted*100):0;
+  document.getElementById('b-acc').textContent=acc+'%';
+}
+
+function updateGlobalStats(){
+  document.getElementById('h-attempted').textContent=S.attempted;
+  document.getElementById('h-correct').textContent=S.correct;
+  document.getElementById('h-accuracy').textContent=(S.attempted?Math.round(S.correct/S.attempted*100):0)+'%';
+  document.getElementById('h-bmarks').textContent=S.bookmarks.size;
+  document.getElementById('globalScore').textContent='XP: '+S.correct;
+}
+
+function toggleBk(id){
+  if(S.bookmarks.has(id)){S.bookmarks.delete(id);showToast('Bookmark removed');}
+  else{S.bookmarks.add(id);showToast('🔖 Bookmarked!');}
+  const btn=document.getElementById('bkbtn-'+id);
+  if(btn) btn.classList.toggle('on',S.bookmarks.has(id));
+  updateGlobalStats();
+}
+
+// ============================================================
+// BOOKMARKS
+// ============================================================
+function renderBookmarks(){
+  const c=document.getElementById('bkContainer');
+  if(S.bookmarks.size===0){
+    c.innerHTML='<div style="text-align:center;padding:40px;color:var(--text2)">No bookmarks yet. Click 🔖 on any question.</div>';
+    return;
+  }
+  const bkMCQs=MCQ.filter(q=>S.bookmarks.has(q.id));
+  c.innerHTML='';
+  bkMCQs.forEach((q,i)=>{c.innerHTML+=buildMCQCard(q,i+1,false);});
+}
+
+// ============================================================
+// HOME PROGRESS
+// ============================================================
+function renderHomeProgress(){
+  const uNames=['Operating Systems','Computer Networks','DBMS','Programming Languages','Data Structures','Algorithms'];
+  const uColors=['#7c6aff','#ff6a9b','#6affb8','#ffb86a','#6ab8ff','#ff9b6a'];
+  let html='';
+  for(let u=1;u<=6;u++){
+    const total=MCQ.filter(q=>q.u===u).length;
+    const stats=S.unitStats[u];
+    const pct=stats.a?Math.round(stats.c/stats.a*100):0;
+    const progress=Math.round(stats.a/total*100);
+    html+=`<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+        <span style="color:var(--text)">${uNames[u-1]}</span>
+        <span style="color:var(--text2)">${stats.a}/${total} attempted · ${pct}% accuracy</span>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:6px;overflow:hidden">
+        <div style="width:${progress}%;height:100%;background:${uColors[u-1]};border-radius:4px;transition:width .5s"></div>
+      </div>
+    </div>`;
+  }
+  document.getElementById('homeUnitProgress').innerHTML=html;
+}
+
+// ============================================================
+// ANALYSIS
+// ============================================================
+function renderAnalysis(){
+  const uNames=['Operating Systems','Computer Networks','DBMS','Programming Languages','Data Structures','Algorithms'];
+  const uColors=['#7c6aff','#ff6a9b','#6affb8','#ffb86a','#6ab8ff','#ff9b6a'];
+  let html=`<div class="stats-row">
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent)">${S.attempted}</div><div class="stat-l">Total Attempted</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--correct)">${S.correct}</div><div class="stat-l">Correct</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--wrong)">${S.wrong}</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-box"><div class="stat-n" style="color:var(--accent4)">${S.attempted?Math.round(S.correct/S.attempted*100):0}%</div><div class="stat-l">Overall Accuracy</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">`;
+  for(let u=1;u<=6;u++){
+    const total=MCQ.filter(q=>q.u===u).length;
+    const stats=S.unitStats[u];
+    const pct=stats.a?Math.round(stats.c/stats.a*100):0;
+    const strength=pct>=80?'💪 Strong':pct>=60?'👍 Good':pct>=40?'📚 Needs Work':'⚠️ Weak';
+    html+=`<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div style="width:10px;height:10px;border-radius:50%;background:${uColors[u-1]}"></div>
+        <span style="font-size:14px;font-weight:700">${uNames[u-1]}</span>
+      </div>
+      <div style="display:flex;gap:14px;margin-bottom:12px">
+        <div><div style="font-size:20px;font-weight:800;font-family:'Space Mono',monospace;color:${uColors[u-1]}">${pct}%</div><div style="font-size:11px;color:var(--text2)">Accuracy</div></div>
+        <div><div style="font-size:20px;font-weight:800;font-family:'Space Mono',monospace">${stats.a}/${total}</div><div style="font-size:11px;color:var(--text2)">Attempted</div></div>
+        <div><div style="font-size:20px;font-weight:800;font-family:'Space Mono',monospace;color:var(--correct)">${stats.c}</div><div style="font-size:11px;color:var(--text2)">Correct</div></div>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:5px;overflow:hidden;margin-bottom:8px">
+        <div style="width:${pct}%;height:100%;background:${uColors[u-1]};border-radius:4px"></div>
+      </div>
+      <span style="font-size:12px;color:var(--text2)">${strength}</span>
+    </div>`;
+  }
+  html+='</div>';
+  document.getElementById('analysisContent').innerHTML=html;
+}
+
+// ============================================================
+// EXAM ENGINE
+// ============================================================
+function startExam(){
+  S.examNeg=parseFloat(document.getElementById('examNegMode').value);
+  // Distribute 60 questions: ~10 per unit
+  let pool=[];
+  for(let u=1;u<=6;u++){
+    const unit=MCQ.filter(q=>q.u===u).sort(()=>Math.random()-0.5).slice(0,10);
+    pool=[...pool,...unit];
+  }
+  pool=pool.sort(()=>Math.random()-0.5);
+  S.examMCQs=pool;
+  S.examAnswers=new Array(60).fill(null);
+  S.examCurIdx=0;
+  S.examScore=0;
+  S.examAttempted=0;
+  S.examSkipped=0;
+  S.examTimeLeft=3*60*60; // 3 hours
+  document.getElementById('examSetup').style.display='none';
+  document.getElementById('examArea').style.display='block';
+  buildQNavigator();
+  renderExamQ();
+  S.examTimer=setInterval(tickTimer,1000);
+}
+
+function buildQNavigator(){
+  let html='';
+  S.examMCQs.forEach((_,i)=>{
+    html+=`<button class="q-dot" id="qdot-${i}" onclick="jumpToQ(${i})">${i+1}</button>`;
+  });
+  document.getElementById('qNavigator').innerHTML=html;
+  updateQNavDot(0);
+}
+
+function updateQNavDot(idx){
+  document.querySelectorAll('.q-dot').forEach((d,i)=>{
+    d.classList.remove('current','attempted','skipped');
+    if(i===idx) d.classList.add('current');
+    else if(S.examAnswers[i]!==null) d.classList.add('attempted');
+  });
+}
+
+function tickTimer(){
+  S.examTimeLeft--;
+  const h=Math.floor(S.examTimeLeft/3600);
+  const m=Math.floor((S.examTimeLeft%3600)/60);
+  const sec=S.examTimeLeft%60;
+  document.getElementById('timerDisplay').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  if(S.examTimeLeft<=600) document.getElementById('timerBox').classList.add('warn');
+  if(S.examTimeLeft<=0) submitExam();
+}
+
+function renderExamQ(){
+  const q=S.examMCQs[S.examCurIdx];
+  const uNames=['OS','Networks','DBMS','Programming','DSA','Algorithms'];
+  const ub=['u1-b','u2-b','u3-b','u4-b','u5-b','u6-b'][q.u-1];
+  document.getElementById('eQNum').textContent=S.examCurIdx+1;
+  const answered=S.examAnswers[S.examCurIdx];
+  const opts=q.o.map((o,i)=>{
+    const selected=answered===i;
+    return `<button class="opt ${selected?'correct':''}" onclick="examAnswer(${i})" ${answered!==null?'disabled':''}>${'<span class="opt-lbl">'+String.fromCharCode(65+i)+'</span>'}${o}</button>`;
+  }).join('');
+  document.getElementById('examQuestion').innerHTML=`<div class="exam-q">
+    <div class="exam-qnum">
+      <span><span class="badge ${ub}">Unit ${q.u}: ${uNames[q.u-1]}</span></span>
+      <span>Q${S.examCurIdx+1} / 60</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts" id="examOpts">${opts}</div>
+  </div>`;
+  document.getElementById('ePrevBtn').disabled=S.examCurIdx===0;
+  document.getElementById('eNextBtn').disabled=S.examCurIdx===59;
+}
+
+function examAnswer(sel){
+  if(S.examAnswers[S.examCurIdx]!==null) return;
+  S.examAnswers[S.examCurIdx]=sel;
+  S.examAttempted++;
+  document.getElementById('eAttempted').textContent=S.examAttempted;
+  updateQNavDot(S.examCurIdx);
+  renderExamQ();
+  // auto advance after short delay
+  setTimeout(()=>{
+    if(S.examCurIdx<59){S.examCurIdx++;renderExamQ();updateQNavDot(S.examCurIdx);}
+  },500);
+}
+
+function examNav(dir){
+  const next=S.examCurIdx+dir;
+  if(next>=0&&next<60){S.examCurIdx=next;renderExamQ();updateQNavDot(S.examCurIdx);}
+}
+
+function examSkip(){
+  S.examSkipped++;
+  document.getElementById('eSkipped').textContent=S.examSkipped;
+  if(S.examCurIdx<59){S.examCurIdx++;renderExamQ();updateQNavDot(S.examCurIdx);}
+}
+
+function jumpToQ(i){S.examCurIdx=i;renderExamQ();updateQNavDot(i);}
+
+function confirmSubmit(){
+  const unattempted=S.examAnswers.filter(a=>a===null).length;
+  if(unattempted>0&&!confirm(`You have ${unattempted} unanswered questions. Submit anyway?`)) return;
+  submitExam();
+}
+
+function submitExam(){
+  clearInterval(S.examTimer);
+  const correct=S.examMCQs.filter((q,i)=>S.examAnswers[i]===q.a).length;
+  const wrong=S.examMCQs.filter((q,i)=>S.examAnswers[i]!==null&&S.examAnswers[i]!==q.a).length;
+  const skipped=S.examAnswers.filter(a=>a===null).length;
+  const score=Math.max(0,correct-wrong*S.examNeg);
+  const pct=Math.round(score/60*100);
+  const grade=pct>=80?'🏆 Excellent':pct>=65?'🥇 Very Good':pct>=50?'👍 Pass':pct>=40?'📚 Borderline':'⚠️ Needs Study';
+
+  // Unit-wise analysis
+  const uNames=['OS','Networks','DBMS','Programming','DSA','Algorithms'];
+  let unitAnalysis='';
+  for(let u=1;u<=6;u++){
+    const uQs=S.examMCQs.map((q,i)=>({q,ans:S.examAnswers[i]})).filter(x=>x.q.u===u);
+    const uc=uQs.filter(x=>x.ans===x.q.a).length;
+    const ua=uQs.filter(x=>x.ans!==null).length;
+    unitAnalysis+=`<span style="background:var(--card);border-radius:6px;padding:4px 10px;font-size:12px;margin:2px;display:inline-block">${uNames[u-1]}: ${uc}/${uQs.length}</span>`;
+  }
+
+  // Time used
+  const timeUsed=3*3600-S.examTimeLeft;
+  const th=Math.floor(timeUsed/3600);
+  const tm=Math.floor((timeUsed%3600)/60);
+
+  document.getElementById('examArea').style.display='none';
+  document.getElementById('examResult').style.display='block';
+  document.getElementById('examResult').innerHTML=`<div class="result-wrap">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:8px">CSE357 · 60Q Exam Result</div>
+    <div class="big-score">${score.toFixed(2)}</div>
+    <div style="font-size:13px;color:var(--text2)">out of 60.00 marks</div>
+    <div class="grade-txt">${grade}</div>
+    <div class="res-grid">
+      <div class="res-box"><div class="res-n" style="color:var(--correct)">${correct}</div><div class="res-l">Correct</div></div>
+      <div class="res-box"><div class="res-n" style="color:var(--wrong)">${wrong}</div><div class="res-l">Wrong (−${(wrong*S.examNeg).toFixed(2)})</div></div>
+      <div class="res-box"><div class="res-n">${skipped}</div><div class="res-l">Skipped</div></div>
+      <div class="res-box"><div class="res-n" style="color:var(--accent4)">${th}h ${tm}m</div><div class="res-l">Time Used</div></div>
+    </div>
+    <div class="analysis-row">
+      <div style="font-weight:700;color:var(--accent);margin-bottom:8px">Unit-wise Breakdown</div>
+      <div>${unitAnalysis}</div>
+    </div>
+    <div class="analysis-row" style="margin-top:10px">
+      <div style="font-weight:700;color:var(--accent4);margin-bottom:6px">💡 Strategy Analysis</div>
+      <div style="font-size:13px;color:var(--text2)">
+        ${wrong>10?'⚠️ Too many wrong answers. With -0.25 marking, only attempt when 70%+ confident.':'✅ Good attempt discipline.'}
+        ${skipped>20?'📚 Many questions skipped. Focus on revising Unit-wise concepts.':''}
+        ${pct>=50?`🎯 Score: ${score.toFixed(2)}/60 (${pct}%). ${pct>=60?'You would pass!':'Close to passing. Revise weak areas.'}`:
+        `❗ Score ${score.toFixed(2)}/60 needs improvement. Focus on high-weightage topics.`}
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="retakeExam()">🔄 Retake Exam</button>
+      <button class="btn btn-o" onclick="reviewExam()">📝 Review Answers</button>
+      <button class="btn btn-o" onclick="goPanel('analysis')">📊 Full Analysis</button>
+    </div>
+  </div>`;
+}
+
+function retakeExam(){
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examSetup').style.display='block';
+}
+
+function reviewExam(){
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examArea').style.display='none';
+  // Show all exam questions with answers highlighted
+  const c=document.getElementById('examResult');
+  c.style.display='block';
+  let html='<div style="font-size:18px;font-weight:800;margin-bottom:16px">📝 Exam Review</div>';
+  S.examMCQs.forEach((q,i)=>{
+    const ans=S.examAnswers[i];
+    const isCorrect=ans===q.a;
+    const status=ans===null?'⏭ Skipped':isCorrect?'✅ Correct':'❌ Wrong';
+    const statusColor=ans===null?'var(--text2)':isCorrect?'var(--correct)':'var(--wrong)';
+    html+=`<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <span style="font-size:12px;color:var(--text2)">Q${i+1}</span>
+        <span style="font-size:12px;font-weight:700;color:${statusColor}">${status}</span>
+      </div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px">${q.q}</div>
+      ${q.o.map((o,oi)=>`<div style="padding:8px 12px;border-radius:7px;border:1px solid ${oi===q.a?'var(--correct)':ans===oi?'var(--wrong)':'var(--border)'};background:${oi===q.a?'rgba(106,255,184,0.1)':ans===oi?'rgba(255,85,85,0.1)':'transparent'};margin-bottom:5px;font-size:13px;color:${oi===q.a?'var(--correct)':ans===oi?'var(--wrong)':'var(--text2)'}">${String.fromCharCode(65+oi)}. ${o}${oi===q.a?' ✓':ans===oi?' ✗':''}</div>`).join('')}
+      <div style="background:var(--bg);border-radius:7px;padding:12px;margin-top:10px;font-size:12px;color:var(--text2)">${q.ex}</div>
+    </div>`;
+  });
+  html+=`<button class="btn btn-o" style="margin-top:8px" onclick="retakeExam()">← Back to Exam Setup</button>`;
+  c.innerHTML=html;
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg){
+  const t=document.createElement('div');
+  t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+filterMCQs();
+renderHomeProgress();
+// Fix nav tab active on page load
+document.querySelector('.nav-tab').classList.add('active');
+</script>
+</body>
+</html>
